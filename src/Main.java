@@ -4,30 +4,46 @@ public class Main {
     public static  void PrintArray(String[] arr) {
         System.out.print("[");
         for (int i = 0; i < arr.length-1; i++) {
-            System.out.print(arr[i] + ", ");
+            if (arr[i]!=null &&i!=0) {
+                System.out.print(", "+arr[i]);
+            }
+            else if (i==0){
+                System.out.print(arr[i]);
+            }
         }
-        System.out.println(arr[arr.length-1]+"]");
+        if (arr[arr.length-1]!=null) {
+            System.out.print(arr[arr.length - 1]);
+        }
+        System.out.println("]");
     }
     public  static  boolean IsInArray(String[] arr, String name){
         for (int i = 0; i < arr.length; i++) {
-            if (arr[i].equals(name)) {
+            if (arr[i]!=null && arr[i].equals(name)) {
                 return true;
             }
         }
         return false;
     }
     public  static  String[] AddToArr(String[] arr, String name){
-        String[] updateArr = new String[arr.length+1];
+        final int ARRMAGNIFIER= 2;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i]==null){
+                arr[i]=name;
+                return arr;
+            }
+        }
+        String[] updateArr = new String[arr.length*ARRMAGNIFIER];
         for (int i = 0; i < arr.length; i++) {
             updateArr[i] = arr[i];
         }
         updateArr[arr.length]=name;
-        return updateArr;
+        arr=updateArr;
+        return arr;
     }
     public static void main(String[] args) {
-        String[] lecturers=new String[0];
-        String[] committees=new String[0];
-        String[] studyDepartments=new String[0];
+        String[] lecturers=new String[10];
+        String[] committees=new String[10];
+        String[] studyDepartments=new String[10];
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter college name : ");
         String collegeName = scanner.nextLine();
