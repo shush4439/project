@@ -1,3 +1,5 @@
+package uri_levy_and_eden_lavi;
+
 import java.util.Scanner;
 //אורי לוי ועדן לביא
 public class Main {
@@ -42,6 +44,7 @@ public class Main {
         return arr;
     }
     public static void main(String[] args) {
+        // אורי לוי ועדן לביא
         String[] lecturers=new String[10];
         String[] committees=new String[10];
         String[] studyDepartments=new String[10];
