@@ -1,5 +1,3 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 import java.util.Scanner;
 //אורי לוי ועדן לביא
 public class Main {
@@ -90,9 +88,9 @@ public class Main {
                     System.out.println("The committee " + committeeName + " is not in the list");
                 }
             } else if (option == 5) {
-
+                //will add later
             } else if (option == 6) {
-
+                //will add later
             } else if (option == 7) {
                 PrintArray(lecturers);
             } else if (option == 8) {
