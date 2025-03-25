@@ -1,5 +1,5 @@
 import java.util.Scanner;
-//אורי לוי ועדן לביא 2
+//אורי לוי ועדן לביא
 public class Main {
     public static  void PrintArray(String[] arr) {
         System.out.print("[");
