@@ -1,6 +1,10 @@
 import java.util.Scanner;
 //אורי לוי ועדן לביא
 public class Main {
+    final static int ARRMAGNIFIER= 2;
+    static int PlaceForlecturer=0;
+    static int PlaceForcommittee=0;
+    static int PlaceForstudyDepartment=0;
     public static  void PrintArray(String[] arr) {
         System.out.print("[");
         for (int i = 0; i < arr.length-1; i++) {
@@ -24,19 +28,16 @@ public class Main {
         }
         return false;
     }
-    public  static  String[] AddToArr(String[] arr, String name){
-        final int ARRMAGNIFIER= 2;
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i]==null){
-                arr[i]=name;
-                return arr;
-            }
+    public  static  String[] AddToArr(String[] arr, String name,int PlaceToInsert){
+        if (PlaceToInsert<arr.length&&arr[PlaceToInsert]==null) {
+            arr[PlaceToInsert++]=name;
+            return arr;
         }
         String[] updateArr = new String[arr.length*ARRMAGNIFIER];
         for (int i = 0; i < arr.length; i++) {
             updateArr[i] = arr[i];
         }
-        updateArr[arr.length]=name;
+        updateArr[PlaceToInsert++]=name;
         arr=updateArr;
         return arr;
     }
@@ -69,7 +70,7 @@ public class Main {
                     System.out.print("Enter the name of the lecturer: ");
                     lecturerName = scanner.nextLine();
                 }
-                lecturers = AddToArr(lecturers, lecturerName);
+                lecturers = AddToArr(lecturers, lecturerName,PlaceForlecturer++);
                 System.out.println("lecturer " + lecturerName + " added to the list!");
             } else if (option == 2) {
                 System.out.print("Enter the name of the committee: ");
@@ -79,7 +80,7 @@ public class Main {
                     System.out.print("Enter the name of the committee: ");
                     committeeName = scanner.nextLine();
                 }
-                committees = AddToArr(committees, committeeName);
+                committees = AddToArr(committees, committeeName,PlaceForcommittee++);
                 System.out.println("committee " + committeeName + " added to the list!");
             } else if (option == 3) {
                 System.out.print("Enter the name of the study department: ");
@@ -89,7 +90,7 @@ public class Main {
                     System.out.print("Enter the name of the study department: ");
                     studyDepartmentName = scanner.nextLine();
                 }
-                studyDepartments = AddToArr(studyDepartments, studyDepartmentName);
+                studyDepartments = AddToArr(studyDepartments, studyDepartmentName,PlaceForstudyDepartment++);
                 System.out.println("study department " + studyDepartmentName + " added to the list!");
 
             } else if (option == 4) {
