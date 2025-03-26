@@ -61,7 +61,7 @@ public class Main {
                 "7-View details of all lecturers \n"+
                 "8-View details of all committees";
         System.out.println(menu);
-        System.out.print("choose an option :");
+        System.out.print("choose an option from the following menu :");
         int option = scanner.nextInt();
         scanner.nextLine();
         while (option != 0) {
@@ -112,14 +112,16 @@ public class Main {
             } else if (option == 6) {
                 //will add later
             } else if (option == 7) {
+                System.out.print("the details of all lecturers : ");
                 PrintArray(lecturers);
             } else if (option == 8) {
+                System.out.print("the details of all committees : ");
                 PrintArray(committees);
             } else {
                 System.out.println("Invalid Option");
             }
             System.out.println(menu);
-            System.out.print("choose an option :");
+            System.out.print("choose an option from the following menu :");
             option = scanner.nextInt();
             scanner.nextLine();
         }
