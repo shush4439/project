@@ -1,0 +1,129 @@
+package uri_levy_and_eden_lavi;
+
+public class Lecturer {
+    private String lecturerName;
+    private int lecturerId;
+    private DegreeLevel lecturerDegree;
+    private String degreeName;
+    private double lecturerWage;
+    private Department lecturerDepartment;
+    private Committee[] lecturerCommittees;
+    static int PlaceToInsertCommittee=0;
+    public Lecturer(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage) {
+        this.lecturerName=lecturerName;
+        this.lecturerId=lecturerId;
+        this.lecturerDegree=lecturerDegree;
+        this.degreeName=degreeName;
+        this.lecturerWage=lecturerWage;
+        this.lecturerDepartment=null;
+        this.lecturerCommittees=new Committee[10];
+    }
+    public Committee[] getLecturerCommittees() {
+        return lecturerCommittees;
+    }
+    public void setLecturerCommittees(Committee[] lecturerCommittees) {
+        this.lecturerCommittees = lecturerCommittees;
+    }
+    public String getLecturerName() {
+        return lecturerName;
+    }
+    public void setLecturerName(String lecturerName) {
+        this.lecturerName = lecturerName;
+    }
+    public int getLecturerId() {
+        return lecturerId;
+    }
+    public void setLecturerId(int lecturerId) {
+        this.lecturerId = lecturerId;
+    }
+    public DegreeLevel getLecturerDegree() {
+        return lecturerDegree;
+    }
+    public void setLecturerDegree(DegreeLevel lecturerDegree) {
+        this.lecturerDegree = lecturerDegree;
+    }
+    public String getDegreeName() {
+        return degreeName;
+    }
+    public void setDegreeName(String degreeName) {
+        this.degreeName = degreeName;
+    }
+    public double getLecturerWage() {
+        return lecturerWage;
+    }
+    public void setLecturerWage(double lecturerWage) {
+        this.lecturerWage = lecturerWage;
+    }
+    public Department getLecturerDepartment() {
+        return lecturerDepartment;
+    }
+    public void setLecturerDepartment(Department lecturerDepartment) {
+        this.lecturerDepartment = lecturerDepartment;
+    }
+
+    public boolean AddCommittee(Committee committee) {
+        if (committee!=null) {
+            setLecturerCommittees(College.AddCommitteeToArr(getLecturerCommittees(), committee, PlaceToInsertCommittee++));
+            return true;
+        }
+        return false;
+    }
+    public void RemoveCommittee(Committee committee) {
+        Committee[] upadteCommittees=new Committee[getLecturerCommittees().length];
+        int indexOfUpadteCommittees=0;
+        for(int i=0;i<getLecturerCommittees().length;i++) {
+            if(getLecturerCommittees()[i]!=null&&!getLecturerCommittees()[i].getCommitteeName().equals(committee.getCommitteeName())) {
+                upadteCommittees[indexOfUpadteCommittees]=getLecturerCommittees()[i];
+                indexOfUpadteCommittees++;
+            }
+        }
+        PlaceToInsertCommittee--;
+        setLecturerCommittees(upadteCommittees);
+    }
+    public String toString() {
+        String strCommittes="";
+        String departmentName="";
+        for (int i=0;i<getLecturerCommittees().length;i++) {
+            if (getLecturerCommittees()[i]!=null) {
+                strCommittes += getLecturerCommittees()[i].getCommitteeName() + ",";
+            }
+        }
+        if (lecturerDepartment==null){
+            departmentName="has none";
+        }
+        else {
+            departmentName=lecturerDepartment.getDepartmentName();
+        }
+        return "Lecturer Details:\n" +
+                "  Name         : " + lecturerName + "\n" +
+                "  ID           : " + lecturerId + "\n" +
+                "  Degree level    : " + lecturerDegree.name() + "\n" +
+                "  Degree Name  : " + degreeName + "\n" +
+                "  Wage         : $" + lecturerWage+"\n"+
+                "  Lecturer Department : " + departmentName + "\n"+
+                "  Lecturer Committees : " + strCommittes;
+    }
+}
+enum DegreeLevel {
+    FIRST_DIPLOMA(1),
+    SECOND_DIPLOMA(2),
+    DOCTOR(3),
+    PROFESSOR(4);
+
+    private int rank;
+
+    DegreeLevel(int rank) {
+        this.rank = rank;
+    }
+    public int getRank() {
+        return rank;
+    }
+    public boolean HeadOfCommitteeRankCheck() {
+        if (getRank()>2) {
+            return true;
+        }
+        return false;
+    }
+
+}
+

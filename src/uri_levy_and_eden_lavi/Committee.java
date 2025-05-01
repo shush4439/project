@@ -1,0 +1,79 @@
+package uri_levy_and_eden_lavi;
+
+public class Committee {
+    private String CommitteeName;
+    private Lecturer[] lecturers;
+    private Lecturer headOfCommittee;
+    static int PlaceToInsertLecturer=0;
+
+    public Committee(String CommitteeName,Lecturer headOfCommittee) {
+        this.CommitteeName = CommitteeName;
+        this.lecturers = new Lecturer[10];
+        this.headOfCommittee = headOfCommittee;
+    }
+    public String getCommitteeName() {
+        return this.CommitteeName;
+    }
+    public void setCommitteeName(String committeeName) {
+        this.CommitteeName = committeeName;
+    }
+    public Lecturer[] getLecturers() {
+        return this.lecturers;
+    }
+    public void setLecturers(Lecturer[] lecturers) {
+        this.lecturers = lecturers;
+    }
+    public Lecturer getHeadOfCommittee() {
+        return this.headOfCommittee;
+    }
+    public void setHeadOfCommittee(Lecturer headOfCommittee) {
+        this.headOfCommittee = headOfCommittee;
+    }
+
+    public boolean AddLecturer(Lecturer lecturer) {
+        if (lecturer!=null) {
+            if (!IsLecturerInCommittee(lecturer)) {
+                setLecturers(College.AddLecturerToArr(getLecturers(), lecturer, PlaceToInsertLecturer++));
+                return true;
+            }
+        }
+        return false;
+    }
+    public boolean IsLecturerInCommittee(Lecturer lecturer) {
+        for (int i = 0; i < getLecturers().length; i++) {
+            if (getLecturers()[i]!=null && getLecturers()[i].getLecturerId()==lecturer.getLecturerId()) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public boolean RemoveLecturer(Lecturer lecturer) {
+        Lecturer[] updatedLecturers = new Lecturer[getLecturers().length];
+        int updateLecturerIndex = 0;
+        for (int i = 0; i < getLecturers().length; i++) {
+            if (getLecturers()[i]!=null && getLecturers()[i]!=lecturer) {
+                updatedLecturers[updateLecturerIndex]=getLecturers()[i];
+                updateLecturerIndex++;
+            }
+        }
+        if(IsLecturerInCommittee(lecturer)){
+            PlaceToInsertLecturer--;
+            setLecturers(updatedLecturers);
+            return true;
+        }
+        return false;
+    }
+    public String toString() {
+        String strOfLecturers = "";
+        for ( int i=0;i<getLecturers().length;i++) {
+            if (getLecturers()[i]!=null) {
+                strOfLecturers += getLecturers()[i].getLecturerName() + ",";
+            }
+        }
+        return "Committee Details:\n" +
+                "  Name         : " + CommitteeName + "\n" +
+                "  Lecturers in the committeee: " + strOfLecturers + "\n" +
+                "  Head of Committee Details   : " +"\n"
+                +headOfCommittee.toString();
+    }
+}

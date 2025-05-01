@@ -3,120 +3,136 @@ package uri_levy_and_eden_lavi;
 import java.util.Scanner;
 //אורי לוי ועדן לביא
 public class Main {
-    final static int ARRMAGNIFIER= 2;
-    static int PlaceForlecturer=0;
-    static int PlaceForcommittee=0;
-    static int PlaceForstudyDepartment=0;
-    public static  void PrintArray(String[] arr) {
-        System.out.print("[");
-        for (int i = 0; i < arr.length-1; i++) {
-            if (arr[i]!=null &&i!=0) {
-                System.out.print(", "+arr[i]);
-            }
-            else if (i==0){
-                System.out.print(arr[i]);
-            }
-        }
-        if (arr[arr.length-1]!=null) {
-            System.out.print(arr[arr.length - 1]);
-        }
-        System.out.println("]");
-    }
-    public  static  boolean IsInArray(String[] arr, String name){
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i]!=null && arr[i].equals(name)) {
-                return true;
-            }
-        }
-        return false;
-    }
-    public  static  String[] AddToArr(String[] arr, String name,int PlaceToInsert){
-        if (PlaceToInsert<arr.length&&arr[PlaceToInsert]==null) {
-            arr[PlaceToInsert++]=name;
-            return arr;
-        }
-        String[] updateArr = new String[arr.length*ARRMAGNIFIER];
-        for (int i = 0; i < arr.length; i++) {
-            updateArr[i] = arr[i];
-        }
-        updateArr[PlaceToInsert++]=name;
-        arr=updateArr;
-        return arr;
-    }
     public static void main(String[] args) {
-        // אורי לוי ועדן לביא
-        String[] lecturers=new String[10];
-        String[] committees=new String[10];
-        String[] studyDepartments=new String[10];
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter college name : ");
         String collegeName = scanner.nextLine();
+        College college = new College(collegeName);
         String menu="0-exit \n" +
                 "1-Add lecturer \n"+
                 "2-Add committee \n"+
-                "3-Add study department \n"+
-                "4-Assigning a lecturer to a committee\n"+
-                "5-Showing average lecturer salaries \n"+
-                "6-Showing average lecturer salaries that belongs to a specific committee \n"+
-                "7-View details of all lecturers \n"+
-                "8-View details of all committees";
+                "3-Assigning a lecturer to a committee \n"+
+                "4-Update head of committee\n"+
+                "5-Remove a Lecturer from a committee\n"+
+                "6-Add study department \n"+
+                "7-Showing the average salaries of all lecturers at the college \n"+
+                "8-Displaying the average salaries of all lecturers belonging to a specific department\n"+
+                "9-View the full details of all lecturers\n"+
+                "10-View full details of all committees\n"+
+                "11-Assigning a lecturer to a department\n";
         System.out.println(menu);
         System.out.print("choose an option from the following menu :");
         int option = scanner.nextInt();
         scanner.nextLine();
         while (option != 0) {
             if (option == 1) {
-                System.out.print("Enter the name of the lecturer: ");
-                String lecturerName = scanner.nextLine();
-                while (IsInArray(lecturers, lecturerName)) {
-                    System.out.println("The lecturer " + lecturerName + " is already in the list");
+                Lecturer lecturer=null;
+                String lecturerName="";
+                while (!college.AddLecturer(lecturer)) {
+                    System.out.println();
                     System.out.print("Enter the name of the lecturer: ");
                     lecturerName = scanner.nextLine();
+                    System.out.print("Enter the id of the lecturer: ");
+                    int lectuereId = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.print("Enter the degree level of the lecturer (professor,doctor,first_diploma,second_diploma): ");
+                    String degreeLevelName = scanner.nextLine().toUpperCase().trim();
+                    DegreeLevel degreeLevel = DegreeLevel.valueOf(degreeLevelName);
+                    System.out.print("Enter the Degree name of the lecturer: ");
+                    String degreeName = scanner.nextLine();
+                    System.out.print("Enter the wage of the lecturer: ");
+                    double wage = scanner.nextDouble();
+                    scanner.nextLine();
+                    lecturer = new Lecturer(lecturerName, lectuereId, degreeLevel, degreeName, wage);
                 }
-                lecturers = AddToArr(lecturers, lecturerName,PlaceForlecturer++);
                 System.out.println("lecturer " + lecturerName + " added to the list!");
             } else if (option == 2) {
-                System.out.print("Enter the name of the committee: ");
-                String committeeName = scanner.nextLine();
-                while (IsInArray(committees, committeeName)) {
-                    System.out.println("The committee " + committeeName + " is already in the list");
+                String headName = "";
+                Committee committee=null;
+                String committeeName="";
+                while (!college.AddCommittee(committee)) {
+                    System.out.print("Enter the name of the committee: ");
+                    committeeName = scanner.nextLine();
+                    System.out.print("Enter the name of the head of the committee: ");
+                    headName= scanner.nextLine();
+                    committee=new Committee(committeeName,college.GetLecturerByLecturerName(headName));
+                    System.out.println();
+                }
+                System.out.println("committee " + committeeName + " added to the list!");
+            } else if (option == 3) {
+                String lecturerName = "";
+                String committeeName="";
+                while (!college.AddLecturerToCommittee(committeeName, lecturerName)) {
+                    System.out.print("Enter the name of the lecturer: ");
+                    lecturerName = scanner.nextLine();
                     System.out.print("Enter the name of the committee: ");
                     committeeName = scanner.nextLine();
                 }
-                committees = AddToArr(committees, committeeName,PlaceForcommittee++);
-                System.out.println("committee " + committeeName + " added to the list!");
-            } else if (option == 3) {
-                System.out.print("Enter the name of the study department: ");
-                String studyDepartmentName = scanner.nextLine();
-                while (IsInArray(studyDepartments, studyDepartmentName)) {
-                    System.out.println("The study department " + studyDepartmentName + " is already in the list");
-                    System.out.print("Enter the name of the study department: ");
-                    studyDepartmentName = scanner.nextLine();
-                }
-                studyDepartments = AddToArr(studyDepartments, studyDepartmentName,PlaceForstudyDepartment++);
-                System.out.println("study department " + studyDepartmentName + " added to the list!");
+                System.out.println("the lecturer " + lecturerName + " added to"+committeeName+" committee!");
 
             } else if (option == 4) {
-                System.out.print("Enter the name of the lecturer: ");
-                String lecturerName = scanner.nextLine();
-                System.out.print("Enter the name of the committee: ");
-                String committeeName = scanner.nextLine();
-                if (!IsInArray(lecturers, lecturerName)) {
-                    System.out.println("The lecturer " + lecturerName + " is not in the list");
+                String lecturerName = "";
+                String committeeName="";
+                while (!college.ReplaceHeadOfCommittee(committeeName, lecturerName)) {
+                    System.out.print("Enter the name of the committee: ");
+                    committeeName = scanner.nextLine();
+                    System.out.print("Enter the name of the Lecturer: ");
+                    lecturerName = scanner.nextLine();
+                    System.out.print("");
                 }
-                if (!IsInArray(committees, committeeName)) {
-                    System.out.println("The committee " + committeeName + " is not in the list");
-                }
+                System.out.println(lecturerName+"is now the head of committee "+committeeName+"!");
             } else if (option == 5) {
-                //will add later
+                String lecturerName = "";
+                String committeeName="";
+                while (!college.RemoveLecturerFromCommittee(committeeName, lecturerName)) {
+                    System.out.print("Enter the name of the lecturer: ");
+                    lecturerName = scanner.nextLine();
+                    System.out.print("Enter the name of the committee: ");
+                    committeeName = scanner.nextLine();
+                }
+                System.out.println("the lecturer " + lecturerName + " removed  from"+committeeName+" committee!");
             } else if (option == 6) {
-                //will add later
+                String departmentName = "";
+                int numberOfLecturers = 0;
+                Department department=null;
+                while (!college.AddDepartment(department)) {
+                    System.out.print("Enter the name of the department: ");
+                    departmentName = scanner.nextLine();
+                    System.out.print("Enter the number of lecturers: ");
+                    numberOfLecturers = scanner.nextInt();
+                    scanner.nextLine();
+                    department = new Department(departmentName,numberOfLecturers);
+                }
+                System.out.println("department " + departmentName + " added to the college!");
             } else if (option == 7) {
-                System.out.print("the details of all lecturers : ");
-                PrintArray(lecturers);
+                System.out.print("the Averege salaries of the college is : ");
+                System.out.println(college.GetAveregeWageOfLecturersInCollege());
             } else if (option == 8) {
-                System.out.print("the details of all committees : ");
-                PrintArray(committees);
+                String departmentName = "";
+                double averageSalary = college.GetAveregeWageOfLecturersInSpecificDepartment(departmentName);
+                while (averageSalary <0) {
+                    System.out.print("Enter the name of the department: ");
+                    departmentName = scanner.nextLine();
+                    averageSalary=college.GetAveregeWageOfLecturersInSpecificDepartment(departmentName);
+                }
+                System.out.println("department " + departmentName + "average salary is: " + averageSalary);
+            }
+            else if (option == 9) {
+                college.PrintAllLecturers();
+            }
+            else if (option == 10) {
+                college.PrintAllCommittees();
+            } else if (option == 11) {
+                String departmentName = "";
+                String lecturerName = "";
+                while (!college.AddLecturerToDepartment(departmentName, lecturerName)) {
+                    System.out.print("Enter the name of the lecturer: ");
+                    lecturerName = scanner.nextLine();
+                    System.out.print("Enter the name of the Department: ");
+                    departmentName = scanner.nextLine();
+                }
+                System.out.println("the lecturer " + lecturerName + " added to the"+departmentName+" department!");
+
             } else {
                 System.out.println("Invalid Option");
             }
