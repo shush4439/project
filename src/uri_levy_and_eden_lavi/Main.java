@@ -8,6 +8,7 @@ public class Main {
         System.out.print("Enter college name : ");
         String collegeName = scanner.nextLine();
         College college = new College(collegeName);
+        System.out.println();
         String menu="0-exit \n" +
                 "1-Add lecturer \n"+
                 "2-Add committee \n"+
@@ -28,7 +29,13 @@ public class Main {
             if (option == 1) {
                 Lecturer lecturer=null;
                 String lecturerName="";
+                int loop = 0;
                 while (!college.AddLecturer(lecturer)) {
+                    loop++;
+                    if (loop>1){
+                        System.out.println();
+                        System.out.print("A lecturer with this name already exists in this college, please choose another one: ");
+                    }
                     System.out.println();
                     System.out.print("Enter the name of the lecturer: ");
                     lecturerName = scanner.nextLine();
@@ -45,12 +52,21 @@ public class Main {
                     scanner.nextLine();
                     lecturer = new Lecturer(lecturerName, lectuereId, degreeLevel, degreeName, wage);
                 }
-                System.out.println("lecturer " + lecturerName + " added to the list!");
+                System.out.println("lecturer " + lecturerName + " added to the college!");
             } else if (option == 2) {
                 String headName = "";
                 Committee committee=null;
                 String committeeName="";
+                int loop = 0;
                 while (!college.AddCommittee(committee)) {
+                    loop++;
+                    if (loop>1){
+                        System.out.println("There has been an error while adding a committee to the college:");
+                        System.out.println("1. The lecturer does not meet the criteria or doesn't exist in this college.");
+                        System.out.println("2. The name of committee already exists.");
+                        System.out.println("Please choose another one: ");
+                        System.out.println();
+                    }
                     System.out.print("Enter the name of the committee: ");
                     committeeName = scanner.nextLine();
                     System.out.print("Enter the name of the head of the committee: ");
@@ -58,29 +74,52 @@ public class Main {
                     committee=new Committee(committeeName,college.GetLecturerByLecturerName(headName));
                     System.out.println();
                 }
-                System.out.println("committee " + committeeName + " added to the list!");
+                System.out.println("committee " + committeeName + " added to the college!");
             } else if (option == 3) {
                 String lecturerName = "";
                 String committeeName="";
+                int loop = 0;
                 while (!college.AddLecturerToCommittee(committeeName, lecturerName)) {
+                    loop++;
+                    if (loop>1){
+                        System.out.println();
+                        System.out.println("There has been an error while adding a committee to the college:");
+                        System.out.println("1. The lecturer does not exist in this college.");
+                        System.out.println("2. The lecturer already exists in this committee.");
+                        System.out.println("3. The lecturer is the head of the committee.");
+                        System.out.println("4. The committee doesn't exist in this college.");
+                        System.out.println("Please choose another one: ");
+                        System.out.println();
+                    }
                     System.out.print("Enter the name of the lecturer: ");
                     lecturerName = scanner.nextLine();
                     System.out.print("Enter the name of the committee: ");
                     committeeName = scanner.nextLine();
                 }
-                System.out.println("the lecturer " + lecturerName + " added to"+committeeName+" committee!");
+                System.out.println("the lecturer " + lecturerName + " added to "+committeeName+" committee!");
 
             } else if (option == 4) {
                 String lecturerName = "";
                 String committeeName="";
+                int loop = 0;
                 while (!college.ReplaceHeadOfCommittee(committeeName, lecturerName)) {
+                    loop++;
+                    if (loop>1){
+                        System.out.println();
+                        System.out.println("There has been an error while adding a committee to the college:");
+                        System.out.println("1. The lecturer does not exist in this college.");
+                        System.out.println("2. The lecturer does not meet the criteria.");
+                        System.out.println("3. The committee doesn't exist in this college.");
+                        System.out.println("Please choose another one: ");
+                        System.out.println();
+                    }
                     System.out.print("Enter the name of the committee: ");
                     committeeName = scanner.nextLine();
                     System.out.print("Enter the name of the Lecturer: ");
                     lecturerName = scanner.nextLine();
-                    System.out.print("");
+                    System.out.println();
                 }
-                System.out.println(lecturerName+"is now the head of committee "+committeeName+"!");
+                System.out.println(lecturerName+" is now the head of committee "+committeeName+"!");
             } else if (option == 5) {
                 String lecturerName = "";
                 String committeeName="";
@@ -136,8 +175,9 @@ public class Main {
             } else {
                 System.out.println("Invalid Option");
             }
+            System.out.println();
             System.out.println(menu);
-            System.out.print("choose an option from the following menu :");
+            System.out.print("choose an option from the following menu : ");
             option = scanner.nextInt();
             scanner.nextLine();
         }

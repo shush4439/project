@@ -8,7 +8,8 @@ public class Lecturer {
     private double lecturerWage;
     private Department lecturerDepartment;
     private Committee[] lecturerCommittees;
-    static int PlaceToInsertCommittee=0;
+    private int PlaceToInsertCommittee=0;
+
     public Lecturer(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage) {
         this.lecturerName=lecturerName;
         this.lecturerId=lecturerId;
@@ -82,12 +83,17 @@ public class Lecturer {
     }
     public String toString() {
         String strCommittes="";
-        String departmentName="";
-        for (int i=0;i<getLecturerCommittees().length;i++) {
-            if (getLecturerCommittees()[i]!=null) {
-                strCommittes += getLecturerCommittees()[i].getCommitteeName() + ",";
+        if (PlaceToInsertCommittee==0) {
+            strCommittes = "has none";
+        }
+        else {
+            for (int i=0;i<getLecturerCommittees().length;i++) {
+                if (getLecturerCommittees()[i]!=null) {
+                    strCommittes += getLecturerCommittees()[i].getCommitteeName() + ",";
+                }
             }
         }
+        String departmentName="";
         if (lecturerDepartment==null){
             departmentName="has none";
         }

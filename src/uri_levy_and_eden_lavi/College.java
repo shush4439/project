@@ -96,13 +96,7 @@ public class College {
         arr = updateArr;
         return arr;
     }
-    public static Lecturer[] IncreaseLecturer(Lecturer[] lecturer) {
-        Lecturer[] LecturerArr=new Lecturer[lecturer.length*ARRMAGNIFIER];
-        for (int i = 0; i < lecturer.length; i++) {
-            LecturerArr[i]=lecturer[i];
-        }
-        return LecturerArr;
-    }
+
     public boolean IsLectureInCollege(Lecturer lecturer) {
         if (lecturer==null){
             return false;
@@ -218,34 +212,45 @@ public class College {
         System.out.println("////////////////////////////////////////////////////");
         System.out.println("The details of the Lecturers in the college:");
         System.out.println();
-        for (int i=0;i<getLecturersOfCollege().length;i++){
-            if (getLecturersOfCollege()[i]!=null) {
-                System.out.println(getLecturersOfCollege()[i]);
+        if (PlaceForlecturer == 0){
+            System.out.println("No lecturers in this college.");
+        }
+        else {
+            for (int i=0;i<getLecturersOfCollege().length;i++){
+                if (getLecturersOfCollege()[i]!=null) {
+                    System.out.println(getLecturersOfCollege()[i]);
+                    System.out.println();
+                }
             }
         }
-        System.out.println();
         System.out.println("////////////////////////////////////////////////////");
     }
     public void PrintAllCommittees() {
         System.out.println("////////////////////////////////////////////////////");
         System.out.println("The details of the Committees in the college:");
-        for (int i=0;i< getCommitteesOfCollege().length;i++){
-            if (getCommitteesOfCollege()[i]!=null) {
-                System.out.println(getCommitteesOfCollege()[i]);
-                System.out.println();
+        System.out.println();
+        if (PlaceForcommittee == 0){
+            System.out.println("No committee in this college.");
+        }
+        else{
+            for (int i=0;i< getCommitteesOfCollege().length;i++){
+                if (getCommitteesOfCollege()[i]!=null) {
+                    System.out.println(getCommitteesOfCollege()[i]);
+                    System.out.println();
+                }
             }
         }
-        System.out.println();
         System.out.println("////////////////////////////////////////////////////");
     }
     public boolean ReplaceHeadOfCommittee(String committeeName,String lecturerName) {
         Lecturer lecturer=GetLecturerByLecturerName(lecturerName);
-        if (lecturer!=null && GetCommitteeFromName(committeeName)!=null) {
-            GetCommitteeFromName(committeeName).RemoveLecturer(lecturer);
-            if (lecturer != null && CanBeAHeadOfTheCommittee(lecturer, GetCommitteeFromName(committeeName))) {
-                lecturer.AddCommittee(GetCommitteeFromName(committeeName));
-                GetCommitteeFromName(committeeName).getHeadOfCommittee().RemoveCommittee(GetCommitteeFromName(committeeName));
-                GetCommitteeFromName(committeeName).setHeadOfCommittee(lecturer);
+        Committee committee = GetCommitteeFromName(committeeName);
+        if (lecturer!=null && committee!=null) {
+            committee.RemoveLecturer(lecturer);
+            if (lecturer != null && CanBeAHeadOfTheCommittee(lecturer, committee)) {
+                lecturer.AddCommittee(committee);
+                committee.getHeadOfCommittee().RemoveCommittee(committee);
+                committee.setHeadOfCommittee(lecturer);
                 return true;
             }
         }

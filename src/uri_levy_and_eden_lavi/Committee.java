@@ -4,7 +4,7 @@ public class Committee {
     private String CommitteeName;
     private Lecturer[] lecturers;
     private Lecturer headOfCommittee;
-    static int PlaceToInsertLecturer=0;
+    private int PlaceToInsertLecturer=0;
 
     public Committee(String CommitteeName,Lecturer headOfCommittee) {
         this.CommitteeName = CommitteeName;
@@ -32,7 +32,7 @@ public class Committee {
 
     public boolean AddLecturer(Lecturer lecturer) {
         if (lecturer!=null) {
-            if (!IsLecturerInCommittee(lecturer)) {
+            if (!IsLecturerInCommittee(lecturer) && lecturer!=headOfCommittee) {
                 setLecturers(College.AddLecturerToArr(getLecturers(), lecturer, PlaceToInsertLecturer++));
                 return true;
             }
@@ -41,7 +41,7 @@ public class Committee {
     }
     public boolean IsLecturerInCommittee(Lecturer lecturer) {
         for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i]!=null && getLecturers()[i].getLecturerId()==lecturer.getLecturerId()) {
+            if (getLecturers()[i]!=null && getLecturers()[i].getLecturerName().equals(lecturer.getLecturerName())) {
                 return true;
             }
         }
@@ -51,12 +51,13 @@ public class Committee {
         Lecturer[] updatedLecturers = new Lecturer[getLecturers().length];
         int updateLecturerIndex = 0;
         for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i]!=null && getLecturers()[i]!=lecturer) {
+            if (getLecturers()[i]!=null && !(getLecturers()[i].getLecturerName().equals(lecturer.getLecturerName()))) {
                 updatedLecturers[updateLecturerIndex]=getLecturers()[i];
                 updateLecturerIndex++;
             }
         }
         if(IsLecturerInCommittee(lecturer)){
+            lecturer.RemoveCommittee(this);
             PlaceToInsertLecturer--;
             setLecturers(updatedLecturers);
             return true;
@@ -65,9 +66,14 @@ public class Committee {
     }
     public String toString() {
         String strOfLecturers = "";
-        for ( int i=0;i<getLecturers().length;i++) {
-            if (getLecturers()[i]!=null) {
-                strOfLecturers += getLecturers()[i].getLecturerName() + ",";
+        if (PlaceToInsertLecturer==0) {
+            strOfLecturers = "has none";
+        }
+        else {
+            for ( int i=0;i<getLecturers().length;i++) {
+                if (getLecturers()[i]!=null) {
+                    strOfLecturers += getLecturers()[i].getLecturerName() + ",";
+                }
             }
         }
         return "Committee Details:\n" +

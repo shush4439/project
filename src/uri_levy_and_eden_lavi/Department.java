@@ -4,7 +4,7 @@ public class Department {
     private String departmentName;
     private int numberOfStudents;
     private Lecturer[] lecturers;
-    static int PlaceToInsertLecturer = 0;
+    private int PlaceToInsertLecturer = 0;
 
     public Department(String departmentName, int numberOfStudents) {
         this.departmentName = departmentName;
