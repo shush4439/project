@@ -46,7 +46,7 @@ public class Department {
 
     public boolean IsLecturerInDepartment(Lecturer lecturer) {
         for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i] != null && getLecturers()[i].getLecturerId() == lecturer.getLecturerId()) {
+            if (getLecturers()[i] != null && getLecturers()[i].getLecturerName().equals(lecturer.getLecturerName())) {
                 return true;
             }
         }
@@ -59,7 +59,10 @@ public class Department {
                 sum += getLecturers()[i].getLecturerWage();
             }
         }
-        return (sum/PlaceToInsertLecturer);
+        if (PlaceToInsertLecturer!=0) {
+            return (sum/PlaceToInsertLecturer);
+        }
+        return 0;
     }
 }
 

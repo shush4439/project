@@ -73,14 +73,18 @@ public class Lecturer {
         Committee[] upadteCommittees=new Committee[getLecturerCommittees().length];
         int indexOfUpadteCommittees=0;
         for(int i=0;i<getLecturerCommittees().length;i++) {
-            if(getLecturerCommittees()[i]!=null&&!getLecturerCommittees()[i].getCommitteeName().equals(committee.getCommitteeName())) {
+            if(getLecturerCommittees()[i]!=null&& !(getLecturerCommittees()[i].getCommitteeName().equals(committee.getCommitteeName()))) {
                 upadteCommittees[indexOfUpadteCommittees]=getLecturerCommittees()[i];
                 indexOfUpadteCommittees++;
             }
         }
-        PlaceToInsertCommittee--;
-        setLecturerCommittees(upadteCommittees);
+        if(committee.IsLecturerInCommittee(this)){
+            PlaceToInsertCommittee--;
+            setLecturerCommittees(upadteCommittees);
+        }
     }
+
+
     public String toString() {
         String strCommittes="";
         if (PlaceToInsertCommittee==0) {

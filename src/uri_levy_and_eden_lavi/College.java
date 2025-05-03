@@ -145,8 +145,11 @@ public class College {
     public boolean RemoveLecturerFromCommittee(String committeeName,String lecturerName) {
         for (int i = 0; i < getCommitteesOfCollege().length; i++) {
             if (getCommitteesOfCollege()[i]!=null && getCommitteesOfCollege()[i].getCommitteeName().equals(committeeName)) {
-                GetLecturerFromLecturerName(lecturerName).RemoveCommittee(getCommitteesOfCollege()[i]);
-                return getCommitteesOfCollege()[i].RemoveLecturer(GetLecturerFromLecturerName(lecturerName));
+                Lecturer lecturer = GetLecturerFromLecturerName(lecturerName);
+                if (lecturer!=null) {
+                    //lecturer.RemoveCommittee(getCommitteesOfCollege()[i]);
+                    return getCommitteesOfCollege()[i].RemoveLecturer(GetLecturerFromLecturerName(lecturerName));
+                }
             }
         }
         return false;
@@ -190,16 +193,19 @@ public class College {
         }
         return false;
     }
-    public double GetAveregeWageOfLecturersInCollege() {
+    public double GetAverageWageOfLecturersInCollege() {
         double sum=0;
         for (int i=0;i<getLecturersOfCollege().length;i++){
             if (getLecturersOfCollege()[i]!=null) {
                 sum += getLecturersOfCollege()[i].getLecturerWage();
             }
         }
-        return(sum/PlaceForlecturer);
+        if (PlaceForlecturer!=0){
+            return(sum/PlaceForlecturer);
+        }
+        return 0;
     }
-    public double GetAveregeWageOfLecturersInSpecificDepartment(String DepartmentName) {
+    public double GetAverageWageOfLecturersInSpecificDepartment(String DepartmentName) {
         for (int i=0;i< getDepartmentsOfCollege().length;i++){
             if (getDepartmentsOfCollege()[i]!=null && getDepartmentsOfCollege()[i].getDepartmentName().equals(DepartmentName)) {
                 return getDepartmentsOfCollege()[i].GetAveregeWageOfLecturers();
@@ -230,7 +236,7 @@ public class College {
         System.out.println("The details of the Committees in the college:");
         System.out.println();
         if (PlaceForcommittee == 0){
-            System.out.println("No committee in this college.");
+            System.out.println("No committees in this college.");
         }
         else{
             for (int i=0;i< getCommitteesOfCollege().length;i++){

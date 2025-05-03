@@ -78,7 +78,7 @@ public class Committee {
         }
         return "Committee Details:\n" +
                 "  Name         : " + CommitteeName + "\n" +
-                "  Lecturers in the committeee: " + strOfLecturers + "\n" +
+                "  Lecturers in the committee: " + strOfLecturers + "\n" +
                 "  Head of Committee Details   : " +"\n"
                 +headOfCommittee.toString();
     }
