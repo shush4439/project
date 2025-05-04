@@ -150,6 +150,10 @@ enum DegreeLevel {
                 return "FIRST_DIPLOMA";
             case "SECOND":
                 return "SECOND_DIPLOMA";
+            case "FIRST DIPLOMA":
+                return "FIRST_DIPLOMA";
+            case "SECOND DIPLOMA":
+                return "SECOND_DIPLOMA";
             default:
                 return null;
         }
