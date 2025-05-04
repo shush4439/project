@@ -43,7 +43,12 @@ public class Main {
                     int lectuereId = scanner.nextInt();
                     scanner.nextLine();
                     System.out.print("Enter the degree level of the lecturer (professor,doctor,first_diploma,second_diploma): ");
-                    String degreeLevelName = scanner.nextLine().toUpperCase().trim();
+                    String degreeLevelName = DegreeLevel.IsValidInput(scanner.nextLine());
+                    while (degreeLevelName==null) {
+                        System.out.println("Your input isn't a valid degree level, please choose another one: ");
+                        System.out.print("Enter the degree level of the lecturer (professor,doctor,first_diploma,second_diploma): ");
+                        degreeLevelName = DegreeLevel.IsValidInput(scanner.nextLine());
+                    }
                     DegreeLevel degreeLevel = DegreeLevel.valueOf(degreeLevelName);
                     System.out.print("Enter the Degree name of the lecturer: ");
                     String degreeName = scanner.nextLine();

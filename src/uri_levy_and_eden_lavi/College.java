@@ -12,7 +12,7 @@ public class College {
 
     public College(String collegeName) {
         this.collegeName = collegeName;
-        lecturersOfCollege=new Lecturer[1];
+        lecturersOfCollege=new Lecturer[10];
         committeesOfCollege=new Committee[10];
         departmentsOfCollege=new Department[10];
     }

@@ -134,6 +134,26 @@ enum DegreeLevel {
         }
         return false;
     }
+    public static String IsValidInput(String input) {
+        String normalized = input.toUpperCase().trim();
+        for (DegreeLevel degreeLevel : DegreeLevel.values()) {
+            if (degreeLevel.name().toUpperCase().trim().equals(input.toUpperCase().trim())) {
+                return degreeLevel.name().trim().toUpperCase();
+            }
+        }
+        switch (normalized) {
+            case "DOC":
+                return "DOCTOR";
+            case "PROF":
+                return "PROFESSOR";
+            case "FIRST":
+                return "FIRST_DIPLOMA";
+            case "SECOND":
+                return "SECOND_DIPLOMA";
+            default:
+                return null;
+        }
+    }
 
 }
 
