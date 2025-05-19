@@ -82,4 +82,24 @@ public class Committee {
                 "  Head of Committee Details   : " +"\n"
                 +headOfCommittee.toString();
     }
+    @Override
+    public boolean equals(Object obj){
+        if (this == obj) return true; // Same reference
+        if (obj == null || getClass() != obj.getClass()) return false;
+        boolean result=true;
+        Committee other = (Committee) obj;
+        if (this.lecturers.length != other.getLecturers().length) {
+            return false;
+        }
+        for (int i=0;i<this.lecturers.length;i++){
+            if (this.lecturers[i]!=null&&!other.IsLecturerInCommittee(this.lecturers[i])){
+                result=false;
+            }
+        }
+        if (!this.headOfCommittee.equals(other.headOfCommittee)){
+            result=false;
+        }
+        return result;
+    }
+
 }

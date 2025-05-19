@@ -8,6 +8,7 @@ public class Lecturer {
     private double lecturerWage;
     private Department lecturerDepartment;
     private Committee[] lecturerCommittees;
+    private String[]essays;
     private int PlaceToInsertCommittee=0;
 
     public Lecturer(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage) {
@@ -18,7 +19,12 @@ public class Lecturer {
         this.lecturerWage=lecturerWage;
         this.lecturerDepartment=null;
         this.lecturerCommittees=new Committee[10];
+        this.essays=new String[10];
     }
+    public String[] getEssays() {
+        return essays;
+    }
+    public void setEssays(String[] essays) {}
     public Committee[] getLecturerCommittees() {
         return lecturerCommittees;
     }
@@ -83,8 +89,26 @@ public class Lecturer {
             setLecturerCommittees(upadteCommittees);
         }
     }
-
-
+    public boolean IsCommitteeInLecturerCommittees(Committee committee) {
+        if (committee==null){
+            return false;
+        }
+        for (int i=0;i<getLecturerCommittees().length;i++) {
+            if (getLecturerCommittees()[i].equals(committee)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public int CountNumberOfEsaays(){
+        int count=0;
+        for (int i=0;i<getEssays().length;i++) {
+            if (getEssays()[i]!=null) {
+                count++;
+            }
+        }
+        return count;
+    }
     public String toString() {
         String strCommittes="";
         if (PlaceToInsertCommittee==0) {
@@ -112,6 +136,28 @@ public class Lecturer {
                 "  Wage         : $" + lecturerWage+"\n"+
                 "  Lecturer Department : " + departmentName + "\n"+
                 "  Lecturer Committees : " + strCommittes;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Lecturer lecturer = (Lecturer) obj;
+
+        if (lecturerId != lecturer.lecturerId) return false;
+        if (lecturerDegree != lecturer.lecturerDegree) return false;
+        if (degreeName.equals(lecturer.degreeName)) return false;
+        if (lecturerWage != lecturer.lecturerWage) return false;
+        if (lecturerDepartment.equals(lecturer.lecturerDepartment)) return false;
+        boolean result=true;
+        if (this.lecturerCommittees.length != lecturer.getLecturerCommittees().length) {
+            return false;
+        }
+        for (int i=0;i<this.lecturerCommittees.length;i++){
+            if (this.lecturerCommittees[i]!=null&&!lecturer.IsCommitteeInLecturerCommittees(this.lecturerCommittees[i])){
+                result=false;
+            }
+        }
+        return result;
     }
 }
 enum DegreeLevel {
@@ -154,6 +200,14 @@ enum DegreeLevel {
                 return "FIRST_DIPLOMA";
             case "SECOND DIPLOMA":
                 return "SECOND_DIPLOMA";
+            case "1":
+                return "FIRST_DIPLOMA";
+            case "2":
+                return "SECOND_DIPLOMA";
+            case "3":
+                return "DOCTOR";
+            case "4":
+                return "PROFESSOR";
             default:
                 return null;
         }
