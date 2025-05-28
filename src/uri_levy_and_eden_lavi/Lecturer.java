@@ -8,7 +8,6 @@ public class Lecturer {
     private double lecturerWage;
     private Department lecturerDepartment;
     private Committee[] lecturerCommittees;
-    private String[]essays;
     private int PlaceToInsertCommittee=0;
 
     public Lecturer(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage) {
@@ -19,12 +18,7 @@ public class Lecturer {
         this.lecturerWage=lecturerWage;
         this.lecturerDepartment=null;
         this.lecturerCommittees=new Committee[10];
-        this.essays=new String[10];
     }
-    public String[] getEssays() {
-        return essays;
-    }
-    public void setEssays(String[] essays) {}
     public Committee[] getLecturerCommittees() {
         return lecturerCommittees;
     }
@@ -100,15 +94,6 @@ public class Lecturer {
         }
         return false;
     }
-    public int CountNumberOfEsaays(){
-        int count=0;
-        for (int i=0;i<getEssays().length;i++) {
-            if (getEssays()[i]!=null) {
-                count++;
-            }
-        }
-        return count;
-    }
     public String toString() {
         String strCommittes="";
         if (PlaceToInsertCommittee==0) {
@@ -180,7 +165,7 @@ enum DegreeLevel {
         }
         return false;
     }
-    public static String IsValidInput(String input) {
+    public static String IsValidInput(String input) throws CustomException {
         String normalized = input.toUpperCase().trim();
         for (DegreeLevel degreeLevel : DegreeLevel.values()) {
             if (degreeLevel.name().toUpperCase().trim().equals(input.toUpperCase().trim())) {
@@ -209,7 +194,7 @@ enum DegreeLevel {
             case "4":
                 return "PROFESSOR";
             default:
-                return null;
+                throw new CustomException("Your input isn't a valid degree level, please choose another one: ");
         }
     }
 

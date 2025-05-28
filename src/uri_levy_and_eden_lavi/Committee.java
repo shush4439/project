@@ -11,6 +11,11 @@ public class Committee {
         this.lecturers = new Lecturer[10];
         this.headOfCommittee = headOfCommittee;
     }
+    public Committee(Committee committee) {
+        this.CommitteeName = committee.CommitteeName+"-new";
+        this.lecturers = committee.lecturers;
+        this.headOfCommittee = committee.headOfCommittee;
+    }
     public String getCommitteeName() {
         return this.CommitteeName;
     }
