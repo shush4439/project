@@ -267,11 +267,16 @@ public class Main {
                         System.out.print("Enter the name of the second lecturer: ");
                         String secondLecturerName = scanner.nextLine();
                         int CompareAnswer=college.CompareBetweenHigherLectures(firstLecturerName, secondLecturerName);
-                        if (CompareAnswer>=0){
-                            System.out.println("the First Lecturer have "+CompareAnswer+" essays more then the second Lecturer");
-                        }
-                        else {
-                            System.out.println("the second Lecturer have "+(-CompareAnswer)+ "essays more then the first Lecturer");
+                        switch (CompareAnswer){
+                            case 1:
+                                System.out.println("the First Lecturer have essays more then the second Lecturer");
+                                break;
+                            case 0:
+                                System.out.println("the Lecturers are equal");
+                                break;
+                            case (-1):
+                                System.out.println("the second Lecturer has essays then the first Lecturer");
+                                break;
                         }
                         break;
                     }
@@ -295,10 +300,16 @@ public class Main {
                         System.out.print("Enter the name of the second Department: ");
                         String secondDepartment = scanner.nextLine();
                         int CompareAnswer = college.CompareBetweenDepartments(firstDepartment, secondDepartment);
-                        if (CompareAnswer>=0) {
-                            System.out.println("the first department has "+CompareAnswer+" essays/students more then the second Department");
-                        } else {
-                            System.out.println("the second department has "+CompareAnswer+" essays/students more then the first Department");
+                        switch (CompareAnswer){
+                            case 1:
+                                System.out.println("the First Department have essays/Lecturers more then the second Department");
+                                break;
+                            case 0:
+                                System.out.println("the Departments are equal");
+                                break;
+                            case (-1):
+                                System.out.println("the second Department has essays/Lecturers more then the first Department");
+                                break;
                         }
                         break;
                     } catch (CustomException e) {

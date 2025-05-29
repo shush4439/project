@@ -78,10 +78,11 @@ public class Lecturer {
                 indexOfUpadteCommittees++;
             }
         }
-        if(committee.IsLecturerInCommittee(this)){
+        if(committee.IsLecturerInCommittee(this) || committee.getHeadOfCommittee().getLecturerName().equals(this.getLecturerName())) {
             PlaceToInsertCommittee--;
             setLecturerCommittees(upadteCommittees);
         }
+
     }
     public boolean IsCommitteeInLecturerCommittees(Committee committee) {
         if (committee==null){
