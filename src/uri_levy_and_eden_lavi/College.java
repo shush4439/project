@@ -365,14 +365,14 @@ public class College {
         }
         return null;
     }
-    public boolean CompareBetweenHigherLectures(String lecturerName1, String lecturerName2) throws CustomException {
+    public int CompareBetweenHigherLectures(String lecturerName1, String lecturerName2) throws CustomException {
         Lecturer l1=GetLecturerFromLecturerName(lecturerName1);
         Lecturer l2=GetLecturerFromLecturerName(lecturerName2);
         try {
             if (l1.getLecturerDegree().getRank()>=3 && l2.getLecturerDegree().getRank()>=3) {
-                if (((Doctor)l1).CountNumberOfEsaays()==((Doctor)l2).CountNumberOfEsaays()){
-                    return true;
-                }
+                int l1Essays=((Doctor)l1).CountNumberOfEsaays();
+                int l2Essays=((Doctor)l2).CountNumberOfEsaays();
+                return Integer.compare(l1Essays,l2Essays);
             }
             else {
                 throw new CustomException("one or more of the lecturers are not doctor/professor");
@@ -381,20 +381,22 @@ public class College {
         catch (NullPointerException e){
             throw new CustomException("one of the lecturers doesn't exist in the college");
         }
-        return false;
     }
-    public boolean CompareBetweenDepartments(String departmentName1, String departmentName2) throws CustomException {
+    public int CompareBetweenDepartments(String departmentName1, String departmentName2) throws CustomException {
          Department d1=GetDepartmentByName(departmentName1);
          Department d2=GetDepartmentByName(departmentName2);
          try{
-             if (d1.CountEssaysInDepartment()==d2.CountEssaysInDepartment() && d1.CountNumberLecturer()==d2.CountNumberLecturer()){
-                 return true;
+             int compareEssays=Integer.compare(d1.CountEssaysInDepartment(), d2.CountEssaysInDepartment());
+             if (compareEssays==0){
+                 return Integer.compare(d1.CountNumberLecturer(), d2.CountNumberLecturer());
+             }
+             else {
+                 return compareEssays;
              }
          }
          catch (NullPointerException e){
              throw new CustomException("one of the departments doesn't exist in the college");
          }
-         return false;
     }
     public void CloneCommittee(String committeeName) throws CustomException {
         Committee committee=GetCommitteeFromName(committeeName);

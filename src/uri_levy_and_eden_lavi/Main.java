@@ -266,12 +266,12 @@ public class Main {
                         System.out.println();
                         System.out.print("Enter the name of the second lecturer: ");
                         String secondLecturerName = scanner.nextLine();
-                        boolean CompareAnswer=college.CompareBetweenHigherLectures(firstLecturerName, secondLecturerName);
-                        if (CompareAnswer){
-                            System.out.println("the Lecturers are the the same");
+                        int CompareAnswer=college.CompareBetweenHigherLectures(firstLecturerName, secondLecturerName);
+                        if (CompareAnswer>=0){
+                            System.out.println("the First Lecturer have "+CompareAnswer+" essays more then the second Lecturer");
                         }
                         else {
-                            System.out.println("the Lecturers are not the same");
+                            System.out.println("the second Lecturer have "+(-CompareAnswer)+ "essays more then the first Lecturer");
                         }
                         break;
                     }
@@ -294,11 +294,11 @@ public class Main {
                         System.out.println();
                         System.out.print("Enter the name of the second Department: ");
                         String secondDepartment = scanner.nextLine();
-                        boolean CompareAnswer = college.CompareBetweenDepartments(firstDepartment, secondDepartment);
-                        if (CompareAnswer) {
-                            System.out.println("the Departments are the same");
+                        int CompareAnswer = college.CompareBetweenDepartments(firstDepartment, secondDepartment);
+                        if (CompareAnswer>=0) {
+                            System.out.println("the first department has "+CompareAnswer+" essays/students more then the second Department");
                         } else {
-                            System.out.println("the Departments are not the same");
+                            System.out.println("the second department has "+CompareAnswer+" essays/students more then the first Department");
                         }
                         break;
                     } catch (CustomException e) {
