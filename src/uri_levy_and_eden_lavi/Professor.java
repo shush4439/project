@@ -16,6 +16,6 @@ public class Professor extends Doctor {
     @Override
     public String toString() {
         return super.toString()+"\n"+
-                "  the college that gave the degree: "+getTheCollegeProfessor()+"\n";
+                "  The college that gave the degree: "+getTheCollegeProfessor()+"\n";
     }
 }

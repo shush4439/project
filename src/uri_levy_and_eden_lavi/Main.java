@@ -1,5 +1,6 @@
 package uri_levy_and_eden_lavi;
 
+import java.util.Arrays;
 import java.util.Scanner;
 //אורי לוי ועדן לביא
 public class Main {
@@ -25,23 +26,26 @@ public class Main {
                 "13-Comparison between Departments\n"+
                 "14-Committee data duplication";
 
+
         System.out.println(menu);
+        System.out.println();
         System.out.print("Choose an option from the following menu: ");
-        int option = scanner.nextInt();
+        String option = scanner.next();
         scanner.nextLine();
-        while (option != 0) {
-            if (option == 1) {
+        while (!option.equals("0")) {
+            if (option.equals("1")) {
                 Lecturer lecturer=null;
                 String degreeLevelName="";
                 String lecturerName="";
+                boolean success=false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the lecturer: ");
                         lecturerName = scanner.nextLine();
                         System.out.print("Enter the id of the lecturer: ");
-                        int lectuereId = scanner.nextInt();
+                        int lecturerId = scanner.nextInt();
                         scanner.nextLine();
-                        System.out.print("Enter the degree level of the lecturer (professor,doctor,first_diploma,second_diploma): ");
+                        System.out.print("Enter the lecturer's degree level (1. first diploma, 2. second diploma, 3. doctor, 4. professor): ");
                         while (true) {
                             try{
                                 degreeLevelName = DegreeLevel.IsValidInput(scanner.nextLine());
@@ -50,34 +54,39 @@ public class Main {
                             }
                             catch(CustomException e) {
                                 System.out.println(e.getMessage());
-                                System.out.print("Enter the degree level of the lecturer (professor,doctor,first_diploma,second_diploma): ");
+                                System.out.print("Enter the lecturer's degree level (1. first diploma, 2. second diploma, 3. doctor, 4. professor): ");
                             }
                         }
                         DegreeLevel degreeLevel = DegreeLevel.valueOf(degreeLevelName);
-                        System.out.print("Enter the Degree name of the lecturer: ");
+                        System.out.print("Enter the lecturer's degree name : ");
                         String degreeName = scanner.nextLine();
-                        System.out.print("Enter the wage of the lecturer: ");
+                        System.out.print("Enter the lecturer's wage : ");
                         double wage = scanner.nextDouble();
                         scanner.nextLine();
-                        college.CreateLecturer(lecturerName,lectuereId,degreeLevel,degreeName,wage);
+                        college.CreateLecturer(lecturerName,lecturerId,degreeLevel,degreeName,wage);
+                        success=true;
                         break;
                     }
                     catch (CustomException e) {
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
                         }
-                        System.out.println("please try again: ");
+                        System.out.println("Please choose again : ");
+                        System.out.println();
                     }
                 }
-                System.out.println("Lecturer " + lecturerName + " added to the college!");
-            } else if (option == 2) {
+                if (success){
+                    System.out.println("Lecturer " + lecturerName + " added to the college!");
+                }
+            } else if (option.equals("2")) {
                 String headName = "";
                 Committee committee=null;
                 String committeeName="";
+                boolean success=false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the committee: ");
@@ -87,22 +96,28 @@ public class Main {
                         committee = new Committee(committeeName, college.GetLecturerByLecturerName(headName));
                         System.out.println();
                         college.AddCommittee(committee);
+                        success=true;
                         break;
                     }
                     catch (CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
                         }
+                        System.out.println("Please choose again : ");
+                        System.out.println();
                     }
                 }
-                System.out.println("Committee " + committeeName + " added to the college!");
-            } else if (option == 3) {
+                if (success) {
+                    System.out.println("Committee " + committeeName + " added to the college!");
+                }
+            } else if (option.equals("3")) {
                 String lecturerName = "";
                 String committeeName="";
+                boolean success = false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the lecturer: ");
@@ -110,24 +125,29 @@ public class Main {
                         System.out.print("Enter the name of the committee: ");
                         committeeName = scanner.nextLine();
                         college.AddLecturerToCommittee(committeeName, lecturerName);
+                        success = true;
                         break;
                     }
                     catch (CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
                         }
                         System.out.println("Please choose again : ");
+                        System.out.println();
                     }
                 }
-                System.out.println("The lecturer " + lecturerName + " added to "+committeeName+" committee!");
+                if (success) {
+                    System.out.println("The lecturer " + lecturerName + " added to "+committeeName+" committee!");
+                }
 
-            } else if (option == 4) {
+            } else if (option.equals("4")) {
                 String lecturerName = "";
                 String committeeName="";
+                boolean success = false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the committee: ");
@@ -136,23 +156,28 @@ public class Main {
                         lecturerName = scanner.nextLine();
                         System.out.println();
                         college.ReplaceHeadOfCommittee(committeeName, lecturerName);
+                        success = true;
                         break;
                     }
                     catch (CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
                         }
                         System.out.println("Please choose again : ");
+                        System.out.println();
                     }
                 }
-                System.out.println(lecturerName+" is now the head of committee "+committeeName+"!");
-            } else if (option == 5) {
+                if (success) {
+                    System.out.println(lecturerName+" is now the head of committee "+committeeName+"!");
+                }
+            } else if (option.equals("5")) {
                 String lecturerName = "";
                 String committeeName="";
+                boolean success = false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the lecturer: ");
@@ -160,81 +185,96 @@ public class Main {
                         System.out.print("Enter the name of the committee: ");
                         committeeName = scanner.nextLine();
                         college.RemoveLecturerFromCommittee(committeeName, lecturerName);
+                        success = true;
                         break;
                     }
                     catch ( CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
                         }
                         System.out.println("Please choose again : ");
+                        System.out.println();
                     }
                 }
-                System.out.println("The lecturer " + lecturerName + " removed  from "+committeeName+" committee!");
-            } else if (option == 6) {
+                if (success) {
+                    System.out.println("The lecturer " + lecturerName + " removed from "+committeeName+" committee!");
+                }
+            } else if (option.equals("6")) {
                 String departmentName = "";
                 int numberOfLecturers = 0;
                 Department department=null;
+                boolean success = false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the department: ");
                         departmentName = scanner.nextLine();
-                        System.out.print("Enter the number of lecturers: ");
+                        System.out.print("Enter the number of students: ");
                         numberOfLecturers = scanner.nextInt();
                         scanner.nextLine();
                         department = new Department(departmentName, numberOfLecturers);
                         college.AddDepartment(department);
+                        success = true;
                         break;
                     }
                     catch (CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
                         }
                         System.out.println("Please choose again : ");
+                        System.out.println();
                     }
                 }
-                System.out.println("Department " + departmentName + " added to the college!");
-            } else if (option == 7) {
+                if (success) {
+                    System.out.println("Department " + departmentName + " added to the college!");
+                }
+            } else if (option.equals("7")) {
                 System.out.print("The Average salaries of the college is: ");
                 System.out.println(college.GetAverageWageOfLecturersInCollege());
-            } else if (option == 8) {
+            } else if (option.equals("8")) {
                 String departmentName = "";
                 double averageSalary = 0;
+                boolean success = false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the department: ");
                         departmentName = scanner.nextLine();
                         averageSalary = college.GetAverageWageOfLecturersInSpecificDepartment(departmentName);
+                        success = true;
                         break;
                     }
                     catch ( CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
                         }
                         System.out.println("Please choose again : ");
+                        System.out.println();
                     }
                 }
-                System.out.println("Department " + departmentName + " average salary is: " + averageSalary);
+                if (success) {
+                    System.out.println("Department " + departmentName + " average salary is: " + averageSalary);
+                }
             }
-            else if (option == 9) {
+            else if (option.equals("9")) {
                 college.PrintAllLecturers();
             }
-            else if (option == 10) {
+            else if (option.equals("10")) {
                 college.PrintAllCommittees();
-            } else if (option == 11) {
+            } else if (option.equals("11")) {
                 String departmentName = "";
                 String lecturerName = "";
+                boolean success = false;
                 while (true) {
                     try {
                         System.out.print("Enter the name of the lecturer: ");
@@ -242,12 +282,13 @@ public class Main {
                         System.out.print("Enter the name of the Department: ");
                         departmentName = scanner.nextLine();
                         college.AddLecturerToDepartment(departmentName, lecturerName);
+                        success = true;
                         break;
                     }
                     catch ( CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
@@ -256,9 +297,10 @@ public class Main {
                         System.out.println();
                     }
                 }
-                System.out.println("The lecturer " + lecturerName + " added to the "+departmentName+" department!");
-
-            } else if (option == 12) {
+                if (success) {
+                    System.out.println("The lecturer " + lecturerName + " added to the "+departmentName+" department!");
+                }
+            } else if (option.equals("12")) {
                 while (true){
                     try{
                         System.out.print("Enter the name of the first lecturer: ");
@@ -269,13 +311,13 @@ public class Main {
                         int CompareAnswer=college.CompareBetweenHigherLectures(firstLecturerName, secondLecturerName);
                         switch (CompareAnswer){
                             case 1:
-                                System.out.println("the First Lecturer have essays more then the second Lecturer");
+                                System.out.println("The first lecturer has more essays then the second lecturer.");
                                 break;
                             case 0:
-                                System.out.println("the Lecturers are equal");
+                                System.out.println("Equal number of essays.");
                                 break;
                             case (-1):
-                                System.out.println("the second Lecturer has essays then the first Lecturer");
+                                System.out.println("The second lecturer has more essays then the first lecturer.");
                                 break;
                         }
                         break;
@@ -283,7 +325,7 @@ public class Main {
                     catch (CustomException e){
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck=scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
@@ -291,31 +333,21 @@ public class Main {
                     }
                 }
             }
-            else if (option == 13) {
+            else if (option.equals("13")) {
                 while (true) {
                     try {
-                        System.out.print("Enter the name of the first Department: ");
+                        System.out.print("Enter the name of the first department: ");
                         String firstDepartment = scanner.nextLine();
                         System.out.println();
-                        System.out.print("Enter the name of the second Department: ");
+                        System.out.print("Enter the name of the second department: ");
                         String secondDepartment = scanner.nextLine();
-                        int CompareAnswer = college.CompareBetweenDepartments(firstDepartment, secondDepartment);
-                        switch (CompareAnswer){
-                            case 1:
-                                System.out.println("the First Department have essays/Lecturers more then the second Department");
-                                break;
-                            case 0:
-                                System.out.println("the Departments are equal");
-                                break;
-                            case (-1):
-                                System.out.println("the second Department has essays/Lecturers more then the first Department");
-                                break;
-                        }
+                        String CompareAnswer = college.CompareBetweenDepartments(firstDepartment, secondDepartment);
+                        System.out.println(CompareAnswer);
                         break;
                     } catch (CustomException e) {
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck = scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
@@ -323,18 +355,19 @@ public class Main {
                     }
                 }
             }
-            else if (option == 14) {
+            else if (option.equals("14")) {
                 while (true) {
                     try {
                         System.out.print("Enter the name of the committee to clone: ");
-                        String committeName = scanner.nextLine();
+                        String committeeName = scanner.nextLine();
                         System.out.println();
-                        college.CloneCommittee(committeName);
+                        college.CloneCommittee(committeeName);
+                        System.out.println("committee " + committeeName + " cloned.");
                         break;
                     } catch (CustomException e) {
                         System.out.println();
                         System.out.println(e.getMessage());
-                        System.out.print("if you and to exit to the menu enter 0 else enter any letter: ");
+                        System.out.print("If you want to exit to the menu- enter 0. else enter any letter: ");
                         String outCheck = scanner.nextLine();
                         if (outCheck.equals("0")) {
                             break;
@@ -347,8 +380,9 @@ public class Main {
             }
             System.out.println();
             System.out.println(menu);
+            System.out.println();
             System.out.print("Choose an option from the following menu: ");
-            option = scanner.nextInt();
+            option = scanner.next();
             scanner.nextLine();
         }
         System.out.println("Good bye!!");

@@ -46,7 +46,7 @@ public class College {
         Scanner scanner = new Scanner(System.in);
         Lecturer lecturer=null;
         if (degreeLevel.name().equals("DOCTOR") ||degreeLevel.name().equals("PROFESSOR") ) {
-            System.out.print("Enter Number Of essays : ");
+            System.out.print("Enter number of essays : ");
             int numberOfEssays = scanner.nextInt();
             scanner.nextLine();
             String[] essays = new String[numberOfEssays];
@@ -56,7 +56,7 @@ public class College {
                 essays[i] = essay;
             }
             if (degreeLevel.name().equals("PROFESSOR")) {
-                System.out.print("Enter name of the college gave you degree : ");
+                System.out.print("Enter the name of the college that gave the degree : ");
                 String collegeName = scanner.nextLine();
                 lecturer=new Professor(lecturerName,lectuereId,degreeLevel,degreeName,wage,essays,collegeName);
             }
@@ -79,7 +79,7 @@ public class College {
             setLecturersOfCollege(AddLecturerToArr(getLecturersOfCollege(),lecturer,PlaceForlecturer++));
         }
         else if(IsLectureInCollege(lecturer)) {
-            throw new CustomException("Lecturer already exists in this college");
+            throw new CustomException("Lecturer already exists in this college.");
         }
     }
     public void AddCommittee(Committee committee) throws CustomException {
@@ -89,14 +89,14 @@ public class College {
                 committee.getHeadOfCommittee().AddCommittee(committee);
             }
             else if (IsCommitteeInCollege(committee)){
-                throw new CustomException("Committee already exists in this college");
+                throw new CustomException("Committee already exists in this college.");
             }
             else {
-                throw new CustomException("the head of commitee does not meet the criteria");
+                throw new CustomException("The head of committee does not meet the criteria.");
             }
         }
         else if (committee.getHeadOfCommittee()==null){
-            throw new CustomException("the head of committee does not exist in this college");
+            throw new CustomException("The head of committee does not exist in this college.");
         }
     }
     public static Lecturer[] AddLecturerToArr(Lecturer[] arr, Lecturer item, int PlaceToInsert) {
@@ -181,16 +181,16 @@ public class College {
                         //setCommitteesOfCollege(getCommitteesOfCollege());
                     }
                     else {
-                        throw new CustomException("The lecturer already exists in this committee or he is head of it");
+                        throw new CustomException("The lecturer already exists in this committee or he is head of it.");
                     }
                 }
             }
             if (!found) {
-                throw new CustomException("the committee does not exist in this college");
+                throw new CustomException("The committee does not exist in this college.");
             }
         }
         else {
-            throw new CustomException("the lecturer does not exist in this college");
+            throw new CustomException("The lecturer does not exist in this college.");
         }
     }
     public void RemoveLecturerFromCommittee(String committeeName,String lecturerName) throws CustomException {
@@ -200,16 +200,21 @@ public class College {
                 Lecturer lecturer = GetLecturerFromLecturerName(lecturerName);
                 found=true;
                 if (lecturer!=null) {
-                    //lecturer.RemoveCommittee(getCommitteesOfCollege()[i]);
-                    getCommitteesOfCollege()[i].RemoveLecturer(GetLecturerFromLecturerName(lecturerName));
+                    if (getCommitteesOfCollege()[i].IsLecturerInCommittee(lecturer) && !getCommitteesOfCollege()[i].getHeadOfCommittee().equals(lecturer)) {
+                        //lecturer.RemoveCommittee(getCommitteesOfCollege()[i]);
+                        getCommitteesOfCollege()[i].RemoveLecturer(GetLecturerFromLecturerName(lecturerName));
+                    }
+                    else {
+                        throw new CustomException("The lecturer does not exist in this committee or he is head of it.");
+                    }
                 }
                 else {
-                    throw new CustomException("the lecturer does not exist in this college");
+                    throw new CustomException("The lecturer does not exist in this college.");
                 }
             }
         }
         if (!found) {
-            throw new CustomException("the committeee does not exist in this college");
+            throw new CustomException("The committee does not exist in this college.");
         }
     }
     public  Lecturer GetLecturerFromLecturerName(String lecturerName) {
@@ -237,11 +242,11 @@ public class College {
                 }
             }
             if (!found) {
-                throw new CustomException("the department does not exist in this college");
+                throw new CustomException("The department does not exist in this college.");
             }
         }
         else {
-            throw new CustomException("the lecturer does not exist in this college");
+            throw new CustomException("The lecturer does not exist in this college.");
         }
     }
     public void AddDepartment(Department department) throws CustomException {
@@ -250,11 +255,11 @@ public class College {
                 setDepartmentsOfCollege(AddDepartmentToArr(getDepartmentsOfCollege(), department, PlaceForstudyDepartment++));
             }
             else {
-                throw new CustomException("the number of students isn't valid");
+                throw new CustomException("The number of students isn't valid.");
             }
         }
         else if (IsDepartmentInCollege(department)){
-            throw new CustomException("The name of department already exists");
+            throw new CustomException("The name of department already exists.");
         }
     }
     public boolean IsDepartmentInCollege(Department department) {
@@ -284,7 +289,7 @@ public class College {
                 return getDepartmentsOfCollege()[i].GetAveregeWageOfLecturers();
             }
         }
-        throw new CustomException("the department does not exist in this college");
+        throw new CustomException("The department does not exist in this college.");
     }
 
     public void PrintAllLecturers() {
@@ -325,18 +330,23 @@ public class College {
         Lecturer lecturer=GetLecturerByLecturerName(lecturerName);
         Committee committee = GetCommitteeFromName(committeeName);
         try {
-            committee.RemoveLecturer(lecturer);
-            if (CanBeAHeadOfTheCommittee(lecturer, committee)) {
-                lecturer.AddCommittee(committee);
-                committee.getHeadOfCommittee().RemoveCommittee(committee);
-                committee.setHeadOfCommittee(lecturer);
+            if (!lecturer.equals(committee.getHeadOfCommittee())) {
+                committee.RemoveLecturer(lecturer);
+                if (CanBeAHeadOfTheCommittee(lecturer, committee)) {
+                    lecturer.AddCommittee(committee);
+                    committee.getHeadOfCommittee().RemoveCommittee(committee);
+                    committee.setHeadOfCommittee(lecturer);
+                }
+                else {
+                    throw new CustomException("The lecturer does not meet the criteria.");
+                }
             }
             else {
-                throw new CustomException("The lecturer does not meet the criteria");
+                throw new CustomException("The lecturer is already head of this committee.");
             }
         }
         catch (NullPointerException e){
-            throw new CustomException("the committee/Lecturer is not in the college");
+            throw new CustomException("The committee/Lecturer is not in the college.");
         }
     }
     public Lecturer GetLecturerByLecturerName(String name){
@@ -370,33 +380,62 @@ public class College {
         Lecturer l2=GetLecturerFromLecturerName(lecturerName2);
         try {
             if (l1.getLecturerDegree().getRank()>=3 && l2.getLecturerDegree().getRank()>=3) {
-                int l1Essays=((Doctor)l1).CountNumberOfEsaays();
-                int l2Essays=((Doctor)l2).CountNumberOfEsaays();
+                int l1Essays=((Doctor)l1).CountNumberOfEssays();
+                int l2Essays=((Doctor)l2).CountNumberOfEssays();
                 return Integer.compare(l1Essays,l2Essays);
             }
             else {
-                throw new CustomException("one or more of the lecturers are not doctor/professor");
+                throw new CustomException("One or more of the lecturers are not doctor/professor.");
             }
         }
         catch (NullPointerException e){
-            throw new CustomException("one of the lecturers doesn't exist in the college");
+            throw new CustomException("One of the lecturers doesn't exist in this college.");
         }
     }
-    public int CompareBetweenDepartments(String departmentName1, String departmentName2) throws CustomException {
+    public String CompareBetweenDepartments(String departmentName1, String departmentName2) throws CustomException {
          Department d1=GetDepartmentByName(departmentName1);
          Department d2=GetDepartmentByName(departmentName2);
          try{
+             String str = "";
              int compareEssays=Integer.compare(d1.CountEssaysInDepartment(), d2.CountEssaysInDepartment());
-             if (compareEssays==0){
-                 return Integer.compare(d1.CountNumberLecturer(), d2.CountNumberLecturer());
-             }
-             else {
-                 return compareEssays;
-             }
+             str += CompareEssaysOfDepartments(compareEssays);
+             int compareNumLecturers = Integer.compare(d1.CountNumberLecturer(), d2.CountNumberLecturer());
+             str += CompareNumLecturersOfDepartments(compareNumLecturers);
+             return str;
          }
          catch (NullPointerException e){
-             throw new CustomException("one of the departments doesn't exist in the college");
+             throw new CustomException("One or more of the departments doesn't exist in this college.");
          }
+    }
+    public String CompareEssaysOfDepartments(int compareEssays){
+        String str = "";
+        switch (compareEssays){
+            case 1:
+                str = "The first department has more essays then the second department and " ;
+                break;
+            case 0:
+                str = "Equal number of essays and ";
+                break;
+            case (-1):
+                str = "The second department has more essays then the first department and ";
+                break;
+        }
+        return str;
+    }
+    public String CompareNumLecturersOfDepartments(int compareNumLecturers){
+        String str = "";
+        switch (compareNumLecturers){
+            case 1:
+                str= "the first department has more lecturers then the second department." ;
+            break;
+            case 0:
+                str= "equal number of lecturers.";
+            break;
+            case (-1):
+                str=  "the second department has more lecturers then the first department.";
+            break;
+        }
+        return str;
     }
     public void CloneCommittee(String committeeName) throws CustomException {
         Committee committee=GetCommitteeFromName(committeeName);
@@ -415,7 +454,7 @@ public class College {
             }
         }
         else {
-            throw new CustomException("Committee doesn't exist");
+            throw new CustomException("Committee doesn't exist.");
         }
     }
 }

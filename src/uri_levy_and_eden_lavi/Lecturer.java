@@ -195,7 +195,7 @@ enum DegreeLevel {
             case "4":
                 return "PROFESSOR";
             default:
-                throw new CustomException("Your input isn't a valid degree level, please choose another one: ");
+                throw new CustomException("\nYour input isn't a valid degree level, please choose another one: ");
         }
     }
 

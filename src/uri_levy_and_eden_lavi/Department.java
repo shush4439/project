@@ -68,7 +68,7 @@ public class Department {
         int count=0;
         for (int i = 0; i < getLecturers().length; i++) {
             if (getLecturers()[i] != null && getLecturers()[i].getLecturerDegree().getRank()>=3){
-                count+=((Doctor)getLecturers()[i]).CountNumberOfEsaays();
+                count+=((Doctor)getLecturers()[i]).CountNumberOfEssays();
             }
         }
         return count;

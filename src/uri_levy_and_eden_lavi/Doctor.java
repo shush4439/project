@@ -13,7 +13,7 @@ public class Doctor extends Lecturer {
     public void setEssays(String[] essays) {
         this.essays = essays;
     }
-    public int CountNumberOfEsaays(){
+    public int CountNumberOfEssays(){
         int count=0;
         for (int i=0;i<getEssays().length;i++) {
             if (getEssays()[i]!=null) {
@@ -22,7 +22,7 @@ public class Doctor extends Lecturer {
         }
         return count;
     }
-    public boolean IsEsaayInLecturer(String essayName){
+    public boolean IsEssayInLecturer(String essayName){
         for (int i=0;i<getEssays().length;i++){
             if (getEssays()[i]!=null&& getEssays()[i].equals(essayName)) {
                 return true;
