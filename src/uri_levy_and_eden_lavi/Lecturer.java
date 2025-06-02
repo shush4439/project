@@ -1,6 +1,8 @@
 package uri_levy_and_eden_lavi;
 
-public class Lecturer {
+import java.util.Comparator;
+
+public class Lecturer{
     private String lecturerName;
     private int lecturerId;
     private DegreeLevel lecturerDegree;
