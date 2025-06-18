@@ -1,22 +1,20 @@
 package uri_levy_and_eden_lavi;
 
+import java.io.*;
+import java.util.ArrayList;
 import java.util.Scanner;
 
-public class College {
+public class College implements Serializable {
     private String collegeName;
-    private Lecturer[] lecturersOfCollege;
-    private Committee[] committeesOfCollege;
-    private Department[] departmentsOfCollege;
-    final static int ARRMAGNIFIER = 2;
-    static int PlaceForlecturer = 0;
-    static int PlaceForcommittee = 0;
-    static int PlaceForstudyDepartment = 0;
+    private ArrayList<Lecturer> lecturersOfCollege;
+    private ArrayList<Committee> committeesOfCollege;
+    private ArrayList<Department> departmentsOfCollege;
 
     public College(String collegeName) {
         this.collegeName = collegeName;
-        lecturersOfCollege = new Lecturer[10];
-        committeesOfCollege = new Committee[10];
-        departmentsOfCollege = new Department[10];
+        lecturersOfCollege = new ArrayList<Lecturer>();
+        committeesOfCollege = new ArrayList<Committee>();
+        departmentsOfCollege = new ArrayList<Department>();
     }
 
     public String getCollegeName() {
@@ -27,30 +25,45 @@ public class College {
         this.collegeName = collegeName;
     }
 
-    public Lecturer[] getLecturersOfCollege() {
+    public ArrayList<Lecturer> getLecturersOfCollege() {
         return lecturersOfCollege;
     }
 
-    public void setLecturersOfCollege(Lecturer[] lecturersOfCollege) {
+    public void setLecturersOfCollege(ArrayList<Lecturer> lecturersOfCollege) {
         this.lecturersOfCollege = lecturersOfCollege;
     }
 
-    public Committee[] getCommitteesOfCollege() {
+    public ArrayList<Committee> getCommitteesOfCollege() {
         return committeesOfCollege;
     }
 
-    public void setCommitteesOfCollege(Committee[] committeesOfCollege) {
+    public void setCommitteesOfCollege(ArrayList<Committee> committeesOfCollege) {
         this.committeesOfCollege = committeesOfCollege;
     }
 
-    public Department[] getDepartmentsOfCollege() {
+    public ArrayList<Department> getDepartmentsOfCollege() {
         return departmentsOfCollege;
     }
 
-    public void setDepartmentsOfCollege(Department[] departmentsOfCollege) {
+    public void setDepartmentsOfCollege(ArrayList<Department> departmentsOfCollege) {
         this.departmentsOfCollege = departmentsOfCollege;
     }
-
+    public static College GetCollege(String collegeName) {
+        File folder = new File("src/uri_levy_and_eden_lavi/College_Files");
+        File file = new File(folder,collegeName);
+        if (file.exists()) {
+            try {
+                FileInputStream fis = new FileInputStream(file);
+                ObjectInputStream ois = new ObjectInputStream(fis);
+                return (College) ois.readObject();
+            }
+            catch (Exception e){
+               System.out.println("Error not found");
+            }
+        }
+        College college = new College(collegeName);
+        return college;
+    }
     public void CreateLecturer(String lecturerName, int lectuereId, DegreeLevel degreeLevel, String degreeName, double wage) throws CustomException {
         Scanner scanner = new Scanner(System.in);
         Lecturer lecturer = null;
@@ -58,11 +71,11 @@ public class College {
             System.out.print("Enter number of essays : ");
             int numberOfEssays = scanner.nextInt();
             scanner.nextLine();
-            String[] essays = new String[numberOfEssays];
+            ArrayList<String> essays = new ArrayList<>();
             for (int i = 0; i < numberOfEssays; i++) {
                 System.out.print("Enter name of essay : ");
                 String essay = scanner.nextLine();
-                essays[i] = essay;
+                essays.add(essay);
             }
             if (degreeLevel.name().equals("PROFESSOR")) {
                 System.out.print("Enter the name of the college that gave the degree : ");
@@ -83,7 +96,9 @@ public class College {
 
     public void AddLecturer(Lecturer lecturer) throws CustomException {
         if (lecturer != null && !IsLectureInCollege(lecturer)) {
-            setLecturersOfCollege(AddLecturerToArr(getLecturersOfCollege(), lecturer, PlaceForlecturer++));
+            ArrayList<Lecturer> lecturers= getLecturersOfCollege();
+            lecturers.add(lecturer);
+            setLecturersOfCollege(lecturers);
         } else if (IsLectureInCollege(lecturer)) {
             throw new CustomException("Lecturer already exists in this college.");
         }
@@ -92,7 +107,9 @@ public class College {
     public void AddCommittee(Committee committee) throws CustomException {
         if (committee != null && committee.getHeadOfCommittee() != null) {
             if (!IsCommitteeInCollege(committee) && CanBeAHeadOfTheCommittee(committee.getHeadOfCommittee(), committee)) {
-                setCommitteesOfCollege(AddCommitteeToArr(getCommitteesOfCollege(), committee, PlaceForcommittee++));
+                ArrayList<Committee> committees= getCommitteesOfCollege();
+                committees.add(committee);
+                setCommitteesOfCollege(committees);
                 committee.getHeadOfCommittee().AddCommittee(committee);
             } else if (IsCommitteeInCollege(committee)) {
                 throw new CustomException("Committee already exists in this college.");
@@ -104,77 +121,20 @@ public class College {
         }
     }
 
-    public static Lecturer[] AddLecturerToArr(Lecturer[] arr, Lecturer item, int PlaceToInsert) {
-        if (PlaceToInsert < arr.length && arr[PlaceToInsert] == null) {
-            arr[PlaceToInsert] = item;
-            return arr;
-        }
-        Lecturer[] updateArr = new Lecturer[arr.length * ARRMAGNIFIER];
-        for (int i = 0; i < arr.length; i++) {
-            updateArr[i] = arr[i];
-        }
-        updateArr[PlaceToInsert] = item;
-        arr = updateArr;
-        return arr;
-    }
-
-    public static Committee[] AddCommitteeToArr(Committee[] arr, Committee item, int PlaceToInsert) {
-        if (PlaceToInsert < arr.length && arr[PlaceToInsert] == null) {
-            arr[PlaceToInsert] = item;
-            return arr;
-        }
-        Committee[] updateArr = new Committee[arr.length * ARRMAGNIFIER];
-        for (int i = 0; i < arr.length; i++) {
-            updateArr[i] = arr[i];
-        }
-        updateArr[PlaceToInsert] = item;
-        arr = updateArr;
-        return arr;
-    }
-
-    public static Department[] AddDepartmentToArr(Department[] arr, Department item, int PlaceToInsert) {
-        if (PlaceToInsert < arr.length && arr[PlaceToInsert] == null) {
-            arr[PlaceToInsert] = item;
-            return arr;
-        }
-        Department[] updateArr = new Department[arr.length * ARRMAGNIFIER];
-        for (int i = 0; i < arr.length; i++) {
-            updateArr[i] = arr[i];
-        }
-        updateArr[PlaceToInsert] = item;
-        arr = updateArr;
-        return arr;
-    }
-
     public boolean IsLectureInCollege(Lecturer lecturer) {
         if (lecturer == null) {
             return false;
         }
-        for (int i = 0; i < getLecturersOfCollege().length; i++) {
-            if (getLecturersOfCollege()[i] != null && getLecturersOfCollege()[i].getLecturerName().equals(lecturer.getLecturerName())) {
-                return true;
-            }
-        }
-        return false;
+        return getLecturersOfCollege().contains(lecturer);
     }
 
     public boolean IsCommitteeInCollege(Committee committee) {
-        for (int i = 0; i < getCommitteesOfCollege().length; i++) {
-            if (getCommitteesOfCollege()[i] != null && getCommitteesOfCollege()[i].getCommitteeName().equals(committee.getCommitteeName())) {
-                return true;
-            }
-        }
-        return false;
+        return  getCommitteesOfCollege().contains(committee);
     }
 
     public boolean CanBeAHeadOfTheCommittee(Lecturer lecturer, Committee committee) {
         if (lecturer.getLecturerDegree().HeadOfCommitteeRankCheck()) {
-            for (int i = 0; i < committee.getLecturers().length; i++) {
-                if (committee.getLecturers()[i] != null && committee.getLecturers()[i].getLecturerName().equals(lecturer.getLecturerName())) {
-                    return false;
-                }
-            }
-            return true;
+            return committee.getLecturers().contains(lecturer);
         }
         return false;
     }
@@ -183,14 +143,19 @@ public class College {
         Lecturer foundLecturer = GetLecturerFromLecturerName(lecturerName);
         boolean found = false;
         if (foundLecturer != null) {
-            for (int i = 0; i < getCommitteesOfCollege().length; i++) {
-                if (getCommitteesOfCollege()[i] != null && getCommitteesOfCollege()[i].getCommitteeName().equals(committeeName)) {
+            for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
+                if (getCommitteesOfCollege().get(i) != null && getCommitteesOfCollege().get(i).getCommitteeName().equals(committeeName)) {
                     found = true;
-                    if (getCommitteesOfCollege()[i].AddLecturer(foundLecturer)) {
-                        foundLecturer.AddCommittee(getCommitteesOfCollege()[i]);
-                        //setCommitteesOfCollege(getCommitteesOfCollege());
-                    } else {
-                        throw new CustomException("The lecturer already exists in this committee or he is head of it.");
+                    if (foundLecturer.getLecturerDegree().name().equals(getCommitteesOfCollege().get(i).getCommitteeDegreeLevel().name())) {
+                        if (getCommitteesOfCollege().get(i).AddLecturer(foundLecturer)) {
+                            foundLecturer.AddCommittee(getCommitteesOfCollege().get(i));
+                            //setCommitteesOfCollege(getCommitteesOfCollege());
+                        } else {
+                            throw new CustomException("The lecturer already exists in this committee or he is head of it.");
+                        }
+                    }
+                    else {
+                        throw new CustomException("The lecturer degree doesnt match the comittee degree level");
                     }
                 }
             }
@@ -204,14 +169,14 @@ public class College {
 
     public void RemoveLecturerFromCommittee(String committeeName, String lecturerName) throws CustomException {
         boolean found = false;
-        for (int i = 0; i < getCommitteesOfCollege().length; i++) {
-            if (getCommitteesOfCollege()[i] != null && getCommitteesOfCollege()[i].getCommitteeName().equals(committeeName)) {
+        for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
+            if (getCommitteesOfCollege().get(i) != null && getCommitteesOfCollege().get(i).getCommitteeName().equals(committeeName)) {
                 Lecturer lecturer = GetLecturerFromLecturerName(lecturerName);
                 found = true;
                 if (lecturer != null) {
-                    if (getCommitteesOfCollege()[i].IsLecturerInCommittee(lecturer) && !getCommitteesOfCollege()[i].getHeadOfCommittee().equals(lecturer)) {
-                        //lecturer.RemoveCommittee(getCommitteesOfCollege()[i]);
-                        getCommitteesOfCollege()[i].RemoveLecturer(GetLecturerFromLecturerName(lecturerName));
+                    if (getCommitteesOfCollege().get(i).IsLecturerInCommittee(lecturer) && !getCommitteesOfCollege().get(i).getHeadOfCommittee().equals(lecturer)) {
+                        //lecturer.RemoveCommittee(getCommitteesOfCollege().get(i));
+                        getCommitteesOfCollege().get(i).RemoveLecturer(GetLecturerFromLecturerName(lecturerName));
                     } else {
                         throw new CustomException("The lecturer does not exist in this committee or he is head of it.");
                     }
@@ -226,9 +191,9 @@ public class College {
     }
 
     public Lecturer GetLecturerFromLecturerName(String lecturerName) {
-        for (int i = 0; i < getLecturersOfCollege().length; i++) {
-            if (getLecturersOfCollege()[i] != null && getLecturersOfCollege()[i].getLecturerName().equals(lecturerName)) {
-                return getLecturersOfCollege()[i];
+        for (int i = 0; i < getLecturersOfCollege().size(); i++) {
+            if (getLecturersOfCollege().get(i) != null && getLecturersOfCollege().get(i).getLecturerName().equals(lecturerName)) {
+                return getLecturersOfCollege().get(i);
             }
         }
         return null;
@@ -238,12 +203,12 @@ public class College {
         Lecturer foundLecturer = GetLecturerFromLecturerName(lecturerName);
         boolean found = false;
         if (foundLecturer != null) {
-            for (int i = 0; i < getDepartmentsOfCollege().length; i++) {
-                if (getDepartmentsOfCollege()[i] != null && getDepartmentsOfCollege()[i].getDepartmentName().equals(DepartmentName)) {
+            for (int i = 0; i < getDepartmentsOfCollege().size(); i++) {
+                if (getDepartmentsOfCollege().get(i) != null && getDepartmentsOfCollege().get(i).getDepartmentName().equals(DepartmentName)) {
                     found = true;
-                    if (getDepartmentsOfCollege()[i].AddLecturer(foundLecturer)) {
+                    if (getDepartmentsOfCollege().get(i).AddLecturer(foundLecturer)) {
                         //setCommitteesOfCollege(getCommitteesOfCollege());
-                        foundLecturer.setLecturerDepartment(getDepartmentsOfCollege()[i]);
+                        foundLecturer.setLecturerDepartment(getDepartmentsOfCollege().get(i));
                     } else {
                         throw new CustomException("The lecturer already exists in this department.");
                     }
@@ -260,7 +225,9 @@ public class College {
     public void AddDepartment(Department department) throws CustomException {
         if (department != null && !IsDepartmentInCollege(department)) {
             if (department.getNumberOfStudents() >= 0) {
-                setDepartmentsOfCollege(AddDepartmentToArr(getDepartmentsOfCollege(), department, PlaceForstudyDepartment++));
+                ArrayList<Department> departments=getDepartmentsOfCollege();
+                departments.add(department);
+                setDepartmentsOfCollege(departments);
             } else {
                 throw new CustomException("The number of students isn't valid.");
             }
@@ -270,32 +237,29 @@ public class College {
     }
 
     public boolean IsDepartmentInCollege(Department department) {
-        for (int i = 0; getDepartmentsOfCollege().length > i; i++) {
-            if (getDepartmentsOfCollege()[i] != null && getDepartmentsOfCollege()[i].getDepartmentName().equals(department.getDepartmentName())) {
-
-                return true;
-            }
+        if (department == null) {
+            return false;
         }
-        return false;
+        return getDepartmentsOfCollege().contains(department);
     }
 
     public double GetAverageWageOfLecturersInCollege() {
         double sum = 0;
-        for (int i = 0; i < getLecturersOfCollege().length; i++) {
-            if (getLecturersOfCollege()[i] != null) {
-                sum += getLecturersOfCollege()[i].getLecturerWage();
+        for (int i = 0; i < getLecturersOfCollege().size(); i++) {
+            if (getLecturersOfCollege().get(i) != null) {
+                sum += getLecturersOfCollege().get(i).getLecturerWage();
             }
         }
-        if (PlaceForlecturer != 0) {
-            return (sum / PlaceForlecturer);
+        if (!getLecturersOfCollege().isEmpty()) {
+            return (sum / getLecturersOfCollege().size());
         }
         return 0;
     }
 
     public double GetAverageWageOfLecturersInSpecificDepartment(String DepartmentName) throws CustomException {
-        for (int i = 0; i < getDepartmentsOfCollege().length; i++) {
-            if (getDepartmentsOfCollege()[i] != null && getDepartmentsOfCollege()[i].getDepartmentName().equals(DepartmentName)) {
-                return getDepartmentsOfCollege()[i].GetAveregeWageOfLecturers();
+        for (int i = 0; i < getDepartmentsOfCollege().size(); i++) {
+            if (getDepartmentsOfCollege().get(i) != null && getDepartmentsOfCollege().get(i).getDepartmentName().equals(DepartmentName)) {
+                return getDepartmentsOfCollege().get(i).GetAveregeWageOfLecturers();
             }
         }
         throw new CustomException("The department does not exist in this college.");
@@ -305,12 +269,12 @@ public class College {
         System.out.println("////////////////////////////////////////////////////");
         System.out.println("The details of the Lecturers in the college:");
         System.out.println();
-        if (PlaceForlecturer == 0) {
+        if (getLecturersOfCollege().isEmpty()) {
             System.out.println("No lecturers in this college.");
         } else {
-            for (int i = 0; i < getLecturersOfCollege().length; i++) {
-                if (getLecturersOfCollege()[i] != null) {
-                    System.out.println(getLecturersOfCollege()[i]);
+            for (int i = 0; i < getLecturersOfCollege().size(); i++) {
+                if (getLecturersOfCollege().get(i) != null) {
+                    System.out.println(getLecturersOfCollege().get(i));
                     System.out.println();
                 }
             }
@@ -322,12 +286,12 @@ public class College {
         System.out.println("////////////////////////////////////////////////////");
         System.out.println("The details of the Committees in the college:");
         System.out.println();
-        if (PlaceForcommittee == 0) {
+        if (getCommitteesOfCollege().isEmpty()) {
             System.out.println("No committees in this college.");
         } else {
-            for (int i = 0; i < getCommitteesOfCollege().length; i++) {
-                if (getCommitteesOfCollege()[i] != null) {
-                    System.out.println(getCommitteesOfCollege()[i]);
+            for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
+                if (getCommitteesOfCollege().get(i) != null) {
+                    System.out.println(getCommitteesOfCollege().get(i));
                     System.out.println();
                 }
             }
@@ -358,9 +322,9 @@ public class College {
 
     public Lecturer GetLecturerByLecturerName(String name) {
         Lecturer lecturer = null;
-        for (int i = 0; i < getLecturersOfCollege().length; i++) {
-            if (getLecturersOfCollege()[i] != null && getLecturersOfCollege()[i].getLecturerName().equals(name)) {
-                lecturer = getLecturersOfCollege()[i];
+        for (int i = 0; i < getLecturersOfCollege().size(); i++) {
+            if (getLecturersOfCollege().get(i) != null && getLecturersOfCollege().get(i).getLecturerName().equals(name)) {
+                lecturer = getLecturersOfCollege().get(i);
             }
         }
         return lecturer;
@@ -368,18 +332,18 @@ public class College {
 
     public Department GetDepartmentByName(String name) {
         Department department = null;
-        for (int i = 0; i < getDepartmentsOfCollege().length; i++) {
-            if (getDepartmentsOfCollege()[i] != null && getDepartmentsOfCollege()[i].getDepartmentName().equals(name)) {
-                department = getDepartmentsOfCollege()[i];
+        for (int i = 0; i < getDepartmentsOfCollege().size(); i++) {
+            if (getDepartmentsOfCollege().get(i) != null && getDepartmentsOfCollege().get(i).getDepartmentName().equals(name)) {
+                department = getDepartmentsOfCollege().get(i);
             }
         }
         return department;
     }
 
     public Committee GetCommitteeFromName(String committeeName) {
-        for (int i = 0; i < getCommitteesOfCollege().length; i++) {
-            if (getCommitteesOfCollege()[i] != null && getCommitteesOfCollege()[i].getCommitteeName().equals(committeeName)) {
-                return getCommitteesOfCollege()[i];
+        for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
+            if (getCommitteesOfCollege().get(i) != null && getCommitteesOfCollege().get(i).getCommitteeName().equals(committeeName)) {
+                return getCommitteesOfCollege().get(i);
             }
         }
         return null;
@@ -446,9 +410,9 @@ public class College {
             Committee cloneCommittee = new Committee(committee);
             try{
                 AddCommittee(cloneCommittee);
-                for (int i=0;i<cloneCommittee.getLecturers().length;i++){
-                    if (cloneCommittee.getLecturers()[i]!=null) {
-                        cloneCommittee.getLecturers()[i].AddCommittee(cloneCommittee);
+                for (int i=0;i<cloneCommittee.getLecturers().size();i++){
+                    if (cloneCommittee.getLecturers().get(i)!=null) {
+                        cloneCommittee.getLecturers().get(i).AddCommittee(cloneCommittee);
                     }
                 }
             }

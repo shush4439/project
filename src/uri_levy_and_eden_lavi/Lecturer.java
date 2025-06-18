@@ -1,16 +1,17 @@
 package uri_levy_and_eden_lavi;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Comparator;
 
-public class Lecturer{
+public class Lecturer implements Serializable {
     private String lecturerName;
     private int lecturerId;
     private DegreeLevel lecturerDegree;
     private String degreeName;
     private double lecturerWage;
     private Department lecturerDepartment;
-    private Committee[] lecturerCommittees;
-    private int PlaceToInsertCommittee=0;
+    private ArrayList<Committee> lecturerCommittees;
 
     public Lecturer(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage) {
         this.lecturerName=lecturerName;
@@ -19,12 +20,12 @@ public class Lecturer{
         this.degreeName=degreeName;
         this.lecturerWage=lecturerWage;
         this.lecturerDepartment=null;
-        this.lecturerCommittees=new Committee[10];
+        this.lecturerCommittees=new ArrayList<Committee>();
     }
-    public Committee[] getLecturerCommittees() {
+    public ArrayList<Committee> getLecturerCommittees() {
         return lecturerCommittees;
     }
-    public void setLecturerCommittees(Committee[] lecturerCommittees) {
+    public void setLecturerCommittees(ArrayList<Committee> lecturerCommittees) {
         this.lecturerCommittees = lecturerCommittees;
     }
     public String getLecturerName() {
@@ -66,47 +67,32 @@ public class Lecturer{
 
     public boolean AddCommittee(Committee committee) {
         if (committee!=null) {
-            setLecturerCommittees(College.AddCommitteeToArr(getLecturerCommittees(), committee, PlaceToInsertCommittee++));
+            ArrayList<Committee> committees = getLecturerCommittees();
+            committees.add(committee);
+            setLecturerCommittees(committees);
             return true;
         }
         return false;
     }
     public void RemoveCommittee(Committee committee) {
-        Committee[] upadteCommittees=new Committee[getLecturerCommittees().length];
-        int indexOfUpadteCommittees=0;
-        for(int i=0;i<getLecturerCommittees().length;i++) {
-            if(getLecturerCommittees()[i]!=null&& !(getLecturerCommittees()[i].getCommitteeName().equals(committee.getCommitteeName()))) {
-                upadteCommittees[indexOfUpadteCommittees]=getLecturerCommittees()[i];
-                indexOfUpadteCommittees++;
-            }
-        }
-        if(committee.IsLecturerInCommittee(this) || committee.getHeadOfCommittee().getLecturerName().equals(this.getLecturerName())) {
-            PlaceToInsertCommittee--;
-            setLecturerCommittees(upadteCommittees);
-        }
-
+        ArrayList<Committee> committees = getLecturerCommittees();
+        committees.remove(committee);
+        setLecturerCommittees(committees);
     }
     public boolean IsCommitteeInLecturerCommittees(Committee committee) {
         if (committee==null){
             return false;
         }
-        for (int i=0;i<getLecturerCommittees().length;i++) {
-            if (getLecturerCommittees()[i].equals(committee)) {
-                return true;
-            }
-        }
-        return false;
+        return getLecturerCommittees().contains(committee);
     }
     public String toString() {
         String strCommittes="";
-        if (PlaceToInsertCommittee==0) {
+        if (getLecturerCommittees().size()==0) {
             strCommittes = "has none";
         }
         else {
-            for (int i=0;i<getLecturerCommittees().length;i++) {
-                if (getLecturerCommittees()[i]!=null) {
-                    strCommittes += getLecturerCommittees()[i].getCommitteeName() + ",";
-                }
+            for (int i=0;i<getLecturerCommittees().size();i++) {
+                strCommittes += getLecturerCommittees().get(i).getCommitteeName() + ",";
             }
         }
         String departmentName="";
@@ -137,18 +123,18 @@ public class Lecturer{
         if (lecturerWage != lecturer.lecturerWage) return false;
         if (lecturerDepartment.equals(lecturer.lecturerDepartment)) return false;
         boolean result=true;
-        if (this.lecturerCommittees.length != lecturer.getLecturerCommittees().length) {
+        if (this.lecturerCommittees.size() != lecturer.getLecturerCommittees().size()) {
             return false;
         }
-        for (int i=0;i<this.lecturerCommittees.length;i++){
-            if (this.lecturerCommittees[i]!=null&&!lecturer.IsCommitteeInLecturerCommittees(this.lecturerCommittees[i])){
+        for (int i=0;i<this.lecturerCommittees.size();i++){
+            if (!lecturer.IsCommitteeInLecturerCommittees(this.lecturerCommittees.get(i))) {
                 result=false;
             }
         }
         return result;
     }
 }
-enum DegreeLevel {
+enum DegreeLevel implements Serializable{
     FIRST_DIPLOMA(1),
     SECOND_DIPLOMA(2),
     DOCTOR(3),

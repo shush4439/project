@@ -1,5 +1,8 @@
 package uri_levy_and_eden_lavi;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 import java.util.Arrays;
 import java.util.Scanner;
 //אורי לוי ועדן לביא
@@ -8,7 +11,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter college name : ");
         String collegeName = scanner.nextLine();
-        College college = new College(collegeName);
+        College college = College.GetCollege(collegeName);
         System.out.println();
         String menu="0-exit \n" +
                 "1-Add lecturer \n"+
@@ -83,6 +86,7 @@ public class Main {
                     System.out.println("Lecturer " + lecturerName + " added to the college!");
                 }
             } else if (option.equals("2")) {
+                String degreeLevelName="";
                 String headName = "";
                 Committee committee=null;
                 String committeeName="";
@@ -93,7 +97,20 @@ public class Main {
                         committeeName = scanner.nextLine();
                         System.out.print("Enter the name of the head of the committee: ");
                         headName = scanner.nextLine();
-                        committee = new Committee(committeeName, college.GetLecturerByLecturerName(headName));
+                        System.out.print("Enter the committee's degree level (1. first diploma, 2. second diploma, 3. doctor, 4. professor): ");
+                        while (true) {
+                            try{
+                                degreeLevelName = DegreeLevel.IsValidInput(scanner.nextLine());
+                                break;
+
+                            }
+                            catch(CustomException e) {
+                                System.out.println(e.getMessage());
+                                System.out.print("Enter the lecturer's degree level (1. first diploma, 2. second diploma, 3. doctor, 4. professor): ");
+                            }
+                        }
+                        DegreeLevel degreeLevel = DegreeLevel.valueOf(degreeLevelName);
+                        committee = new Committee(committeeName, college.GetLecturerByLecturerName(headName),degreeLevel);
                         System.out.println();
                         college.AddCommittee(committee);
                         success=true;
@@ -384,6 +401,16 @@ public class Main {
             System.out.print("Choose an option from the following menu: ");
             option = scanner.next();
             scanner.nextLine();
+        }
+        try {
+            File folder = new File("src/uri_levy_and_eden_lavi/College_Files");
+            File file = new File(folder, collegeName);
+            FileOutputStream fos = new FileOutputStream(file);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(college);
+        }
+        catch (Exception e){
+            System.out.println("Error not found");
         }
         System.out.println("Good bye!!");
         scanner.close();

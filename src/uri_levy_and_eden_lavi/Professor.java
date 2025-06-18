@@ -1,9 +1,12 @@
 package uri_levy_and_eden_lavi;
 
-public class Professor extends Doctor {
+import java.io.Serializable;
+import java.util.ArrayList;
+
+public class Professor extends Doctor implements Serializable {
     private String TheCollegeProfessor;
 
-    public Professor(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage,String[]essays,String theCollegeProfessor) {
+    public Professor(String lecturerName, int lecturerId, DegreeLevel lecturerDegree, String degreeName, double lecturerWage, ArrayList<String> essays, String theCollegeProfessor) {
         super(lecturerName,lecturerId,lecturerDegree,degreeName,lecturerWage,essays);
         this.TheCollegeProfessor=theCollegeProfessor;
     }

@@ -1,40 +1,32 @@
 package uri_levy_and_eden_lavi;
 
-public class Doctor extends Lecturer {
-    private String[]essays;
-    public Doctor(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage,String[]essays)
+import java.io.Serializable;
+import java.util.ArrayList;
+
+public class Doctor extends Lecturer implements Serializable {
+    private ArrayList<String> essays;
+    public Doctor(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage,ArrayList<String>essays)
     {
         super(lecturerName,lecturerId,lecturerDegree,degreeName,lecturerWage);
         this.essays=essays;
     }
-    public String[] getEssays() {
+    public ArrayList<String> getEssays() {
         return essays;
     }
-    public void setEssays(String[] essays) {
+    public void setEssays(ArrayList<String> essays) {
         this.essays = essays;
     }
     public int CountNumberOfEssays(){
-        int count=0;
-        for (int i=0;i<getEssays().length;i++) {
-            if (getEssays()[i]!=null) {
-                count++;
-            }
-        }
-        return count;
+        return getEssays().size();
     }
     public boolean IsEssayInLecturer(String essayName){
-        for (int i=0;i<getEssays().length;i++){
-            if (getEssays()[i]!=null&& getEssays()[i].equals(essayName)) {
-                return true;
-            }
-        }
-        return false;
+        return getEssays().contains(essayName);
     }
     @Override
     public String toString() {
         String essays="";
-        for (int i=0;i<getEssays().length;i++) {
-            essays+=getEssays()[i]+",";
+        for (int i=0;i<getEssays().size();i++) {
+            essays+=getEssays().get(i)+",";
         }
         return super.toString()+"\n"
                 +"  Esaays: "+essays;

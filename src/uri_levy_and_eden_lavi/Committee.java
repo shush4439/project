@@ -1,23 +1,33 @@
 package uri_levy_and_eden_lavi;
 
-public class Committee {
-    private String CommitteeName;
-    private Lecturer[] lecturers;
-    private Lecturer headOfCommittee;
-    private int PlaceToInsertLecturer=0;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-    public Committee(String CommitteeName,Lecturer headOfCommittee) {
+public class Committee implements Serializable {
+    private String CommitteeName;
+    private ArrayList<Lecturer> lecturers;
+    private Lecturer headOfCommittee;
+    private DegreeLevel CommitteeDegreeLevel;
+
+    public Committee(String CommitteeName,Lecturer headOfCommittee,DegreeLevel committeeDegreeLevel) {
         this.CommitteeName = CommitteeName;
-        this.lecturers = new Lecturer[10];
+        this.lecturers = new ArrayList<Lecturer>();
         this.headOfCommittee = headOfCommittee;
+        this.CommitteeDegreeLevel = committeeDegreeLevel;
     }
     public Committee(Committee committee) {
         this.CommitteeName = committee.CommitteeName+"-new";
         this.headOfCommittee = committee.headOfCommittee;
-        this.lecturers = new Lecturer[10];
-        for (int i = 0; i < committee.getLecturers().length; i++) {
-            AddLecturer(committee.getLecturers()[i]);
+        this.lecturers = new ArrayList<Lecturer>();
+        for (int i = 0; i < committee.getLecturers().size(); i++) {
+            AddLecturer(committee.getLecturers().get(i));
         }
+    }
+    public DegreeLevel getCommitteeDegreeLevel(){
+        return this.CommitteeDegreeLevel;
+    }
+    public void setCommitteeDegreeLevel(DegreeLevel CommitteeDegreeLevel){
+        this.CommitteeDegreeLevel = CommitteeDegreeLevel;
     }
     public String getCommitteeName() {
         return this.CommitteeName;
@@ -25,10 +35,10 @@ public class Committee {
     public void setCommitteeName(String committeeName) {
         this.CommitteeName = committeeName;
     }
-    public Lecturer[] getLecturers() {
+    public ArrayList<Lecturer> getLecturers() {
         return this.lecturers;
     }
-    public void setLecturers(Lecturer[] lecturers) {
+    public void setLecturers(ArrayList<Lecturer> lecturers) {
         this.lecturers = lecturers;
     }
     public Lecturer getHeadOfCommittee() {
@@ -41,52 +51,46 @@ public class Committee {
     public boolean AddLecturer(Lecturer lecturer) {
         if (lecturer!=null) {
             if (!IsLecturerInCommittee(lecturer) && lecturer!=headOfCommittee) {
-                setLecturers(College.AddLecturerToArr(getLecturers(), lecturer, PlaceToInsertLecturer++));
+                ArrayList<Lecturer> lecturers=getLecturers();
+                lecturers.add(lecturer);
+                setLecturers(lecturers);
                 return true;
             }
         }
         return false;
     }
     public boolean IsLecturerInCommittee(Lecturer lecturer) {
-        for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i]!=null && getLecturers()[i].getLecturerName().equals(lecturer.getLecturerName())) {
-                return true;
-            }
+        if (lecturer ==null) {
+            return false;
         }
-        return false;
+        return  getLecturers().contains(lecturer);
     }
     public boolean RemoveLecturer(Lecturer lecturer) {
-        Lecturer[] updatedLecturers = new Lecturer[getLecturers().length];
-        int updateLecturerIndex = 0;
-        for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i]!=null && !(getLecturers()[i].getLecturerName().equals(lecturer.getLecturerName()))) {
-                updatedLecturers[updateLecturerIndex]=getLecturers()[i];
-                updateLecturerIndex++;
-            }
-        }
         if(IsLecturerInCommittee(lecturer)){
             lecturer.RemoveCommittee(this);
-            PlaceToInsertLecturer--;
-            setLecturers(updatedLecturers);
+            ArrayList<Lecturer> lecturers=getLecturers();
+            lecturers.remove(lecturer);
+            setLecturers(lecturers);
             return true;
         }
         return false;
     }
     public String toString() {
         String strOfLecturers = "";
-        if (PlaceToInsertLecturer==0) {
+        if (getLecturers().size()==0) {
             strOfLecturers = "has none";
         }
         else {
-            for ( int i=0;i<getLecturers().length;i++) {
-                if (getLecturers()[i]!=null) {
-                    strOfLecturers += getLecturers()[i].getLecturerName() + ",";
+            for ( int i=0;i<getLecturers().size();i++) {
+                if (getLecturers().get(i)!=null) {
+                    strOfLecturers += getLecturers().get(i).getLecturerName() + ",";
                 }
             }
         }
         return "Committee Details:\n" +
                 "  Name         : " + CommitteeName + "\n" +
                 "  Lecturers in the committee: " + strOfLecturers + "\n" +
+                "  Committee Level : " + CommitteeDegreeLevel.name() + "\n" +
                 "  Head of Committee Details   : " +"\n"
                 +headOfCommittee.toString();
     }
@@ -96,11 +100,11 @@ public class Committee {
         if (obj == null || getClass() != obj.getClass()) return false;
         boolean result=true;
         Committee other = (Committee) obj;
-        if (this.lecturers.length != other.getLecturers().length) {
+        if (this.lecturers.size() != other.getLecturers().size()) {
             return false;
         }
-        for (int i=0;i<this.lecturers.length;i++){
-            if (this.lecturers[i]!=null&&!other.IsLecturerInCommittee(this.lecturers[i])){
+        for (int i=0;i<this.lecturers.size();i++){
+            if (this.lecturers.get(i)!=null&&!other.IsLecturerInCommittee(this.lecturers.get(i))){
                 result=false;
             }
         }

@@ -1,15 +1,17 @@
 package uri_levy_and_eden_lavi;
 
-public class Department {
+import java.io.Serializable;
+import java.util.ArrayList;
+
+public class Department implements Serializable {
     private String departmentName;
     private int numberOfStudents;
-    private Lecturer[] lecturers;
-    private int PlaceToInsertLecturer = 0;
+    private ArrayList<Lecturer> lecturers;
 
     public Department(String departmentName, int numberOfStudents) {
         this.departmentName = departmentName;
         this.numberOfStudents = numberOfStudents;
-        this.lecturers = new Lecturer[10];
+        this.lecturers = new ArrayList<Lecturer>();
     }
 
     public String getDepartmentName() {
@@ -28,70 +30,64 @@ public class Department {
         this.numberOfStudents = numberOfStudents;
     }
 
-    public Lecturer[] getLecturers() {
+    public ArrayList<Lecturer> getLecturers() {
         return lecturers;
     }
 
-    public void setLecturers(Lecturer[] lecturers) {
+    public void setLecturers(ArrayList<Lecturer> lecturers) {
         this.lecturers = lecturers;
     }
 
     public boolean AddLecturer(Lecturer lecturer) {
         if (lecturer != null && !IsLecturerInDepartment(lecturer)) {
-            setLecturers(College.AddLecturerToArr(getLecturers(), lecturer, PlaceToInsertLecturer++));
+            ArrayList<Lecturer> lecturers = getLecturers();
+            lecturers.add(lecturer);
+            setLecturers(lecturers);
             return true;
         }
         return false;
     }
 
     public boolean IsLecturerInDepartment(Lecturer lecturer) {
-        for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i] != null && getLecturers()[i].getLecturerName().equals(lecturer.getLecturerName())) {
-                return true;
-            }
+        if (lecturer == null) {
+            return false;
         }
-        return false;
+        return getLecturers().contains(lecturer);
     }
     public double GetAveregeWageOfLecturers() {
         double sum = 0;
-        for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i] != null) {
-                sum += getLecturers()[i].getLecturerWage();
+        for (int i = 0; i < getLecturers().size(); i++) {
+            if (getLecturers().get(i) != null) {
+                sum += getLecturers().get(i).getLecturerWage();
             }
         }
-        if (PlaceToInsertLecturer!=0) {
-            return (sum/PlaceToInsertLecturer);
+        if (getLecturers().size()!=0) {
+            return (sum/getLecturers().size());
         }
         return 0;
     }
     public int CountEssaysInDepartment() {
         int count=0;
-        for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i] != null && getLecturers()[i].getLecturerDegree().getRank()>=3){
-                count+=((Doctor)getLecturers()[i]).CountNumberOfEssays();
+        for (int i = 0; i < getLecturers().size(); i++) {
+            if (getLecturers().get(i) != null && getLecturers().get(i).getLecturerDegree().getRank()>=3){
+                count+=((Doctor)getLecturers().get(i)).CountNumberOfEssays();
             }
         }
         return count;
     }
     public int CountNumberLecturer(){
-        int count=0;
-        for (int i = 0; i < getLecturers().length; i++) {
-            if (getLecturers()[i] != null){
-                count++;
-            }
-        }
-        return count;
+        return getLecturers().size();
     }
     @Override
     public String toString() {
         String strOfLecturers = "";
-        if (PlaceToInsertLecturer==0) {
+        if (getLecturers().size()==0) {
             strOfLecturers = "has none";
         }
         else {
-            for ( int i=0;i<getLecturers().length;i++) {
-                if (getLecturers()[i]!=null) {
-                    strOfLecturers += getLecturers()[i].getLecturerName() + ",";
+            for ( int i=0;i<getLecturers().size();i++) {
+                if (getLecturers().get(i)!=null) {
+                    strOfLecturers += getLecturers().get(i).getLecturerName() + ",";
                 }
             }
         }
@@ -108,11 +104,11 @@ public class Department {
         if (departmentName.equals(other.getDepartmentName())) return false;
         if (numberOfStudents == other.getNumberOfStudents()) return false;
         boolean result=true;
-        if (this.lecturers.length != other.getLecturers().length) {
+        if (this.lecturers.size() != other.getLecturers().size()) {
             return false;
         }
-        for (int i = 0; i < lecturers.length; i++) {
-            if (lecturers[i]!=null&&!other.IsLecturerInDepartment(lecturers[i])) {
+        for (int i = 0; i < lecturers.size(); i++) {
+            if (lecturers.get(i)!=null&&!other.IsLecturerInDepartment(lecturers.get(i))) {
                 result = false;
             }
         }
