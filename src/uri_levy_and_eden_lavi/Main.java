@@ -404,6 +404,7 @@ public class Main {
         }
         try {
             File folder = new File("src/uri_levy_and_eden_lavi/College_Files");
+            folder.mkdir();
             File file = new File(folder, collegeName);
             FileOutputStream fos = new FileOutputStream(file);
             ObjectOutputStream oos = new ObjectOutputStream(fos);
