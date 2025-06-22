@@ -25,8 +25,13 @@ public class Doctor extends Lecturer implements Serializable {
     @Override
     public String toString() {
         String essays="";
-        for (int i=0;i<getEssays().size();i++) {
-            essays+=getEssays().get(i)+",";
+        if (getEssays().size()==0){
+            essays="has none";
+        }
+        else {
+            for (int i=0;i<getEssays().size();i++) {
+                essays+=getEssays().get(i)+",";
+            }
         }
         return super.toString()+"\n"
                 +"  Esaays: "+essays;

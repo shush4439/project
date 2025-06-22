@@ -134,7 +134,7 @@ public class College implements Serializable {
 
     public boolean CanBeAHeadOfTheCommittee(Lecturer lecturer, Committee committee) {
         if (lecturer.getLecturerDegree().HeadOfCommitteeRankCheck()) {
-            return committee.getLecturers().contains(lecturer);
+            return !committee.getLecturers().contains(lecturer);
         }
         return false;
     }
@@ -151,11 +151,11 @@ public class College implements Serializable {
                             foundLecturer.AddCommittee(getCommitteesOfCollege().get(i));
                             //setCommitteesOfCollege(getCommitteesOfCollege());
                         } else {
-                            throw new CustomException("The lecturer already exists in this committee or he is head of it.");
+                            throw new CustomException("The lecturer already exists in this committee or is head of it.");
                         }
                     }
                     else {
-                        throw new CustomException("The lecturer degree doesnt match the comittee degree level");
+                        throw new CustomException("The lecturer degree doesn't match the committee degree level.");
                     }
                 }
             }
