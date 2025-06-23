@@ -18,6 +18,7 @@ public class Committee implements Serializable {
     public Committee(Committee committee) {
         this.CommitteeName = committee.CommitteeName+"-new";
         this.headOfCommittee = committee.headOfCommittee;
+        this.CommitteeDegreeLevel = committee.CommitteeDegreeLevel;
         this.lecturers = new ArrayList<Lecturer>();
         for (int i = 0; i < committee.getLecturers().size(); i++) {
             AddLecturer(committee.getLecturers().get(i));
@@ -103,6 +104,9 @@ public class Committee implements Serializable {
         if (this.lecturers.size() != other.getLecturers().size()) {
             return false;
         }
+        ///special cloned lecturer case:
+        if ((CommitteeName).equals(other.getCommitteeName()+"-new")) return false;
+        ///
         for (int i=0;i<this.lecturers.size();i++){
             if (this.lecturers.get(i)!=null&&!other.IsLecturerInCommittee(this.lecturers.get(i))){
                 result=false;

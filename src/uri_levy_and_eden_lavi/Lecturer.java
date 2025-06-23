@@ -116,7 +116,6 @@ public class Lecturer implements Serializable {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Lecturer lecturer = (Lecturer) obj;
-
         if (lecturerId != lecturer.lecturerId) return false;
         if (lecturerDegree != lecturer.lecturerDegree) return false;
         if (degreeName.equals(lecturer.degreeName)) return false;
