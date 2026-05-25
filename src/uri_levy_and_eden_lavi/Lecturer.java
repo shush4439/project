@@ -3,6 +3,8 @@ package uri_levy_and_eden_lavi;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Lecturer implements Serializable {
     private String lecturerName;
@@ -11,7 +13,7 @@ public class Lecturer implements Serializable {
     private String degreeName;
     private double lecturerWage;
     private Department lecturerDepartment;
-    private ArrayList<Committee> lecturerCommittees;
+    private Map<String,Committee> lecturerCommittees;
 
     public Lecturer(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage) {
         this.lecturerName=lecturerName;
@@ -20,12 +22,12 @@ public class Lecturer implements Serializable {
         this.degreeName=degreeName;
         this.lecturerWage=lecturerWage;
         this.lecturerDepartment=null;
-        this.lecturerCommittees=new ArrayList<Committee>();
+        this.lecturerCommittees=new HashMap<String,Committee>();
     }
-    public ArrayList<Committee> getLecturerCommittees() {
+    public Map<String,Committee> getLecturerCommittees() {
         return lecturerCommittees;
     }
-    public void setLecturerCommittees(ArrayList<Committee> lecturerCommittees) {
+    public void setLecturerCommittees(Map<String,Committee> lecturerCommittees) {
         this.lecturerCommittees = lecturerCommittees;
     }
     public String getLecturerName() {
@@ -67,32 +69,32 @@ public class Lecturer implements Serializable {
 
     public boolean AddCommittee(Committee committee) {
         if (committee!=null) {
-            ArrayList<Committee> committees = getLecturerCommittees();
-            committees.add(committee);
+            Map<String,Committee> committees = getLecturerCommittees();
+            committees.put(committee.getCommitteeName(),committee);
             setLecturerCommittees(committees);
             return true;
         }
         return false;
     }
     public void RemoveCommittee(Committee committee) {
-        ArrayList<Committee> committees = getLecturerCommittees();
-        committees.remove(committee);
+        Map<String,Committee> committees = getLecturerCommittees();
+        committees.remove(committee.getCommitteeName());
         setLecturerCommittees(committees);
     }
     public boolean IsCommitteeInLecturerCommittees(Committee committee) {
         if (committee==null){
             return false;
         }
-        return getLecturerCommittees().contains(committee);
+        return getLecturerCommittees().containsKey(committee.getCommitteeName());
     }
     public String toString() {
         String strCommittes="";
-        if (getLecturerCommittees().size()==0) {
+        if (getLecturerCommittees().isEmpty()) {
             strCommittes = "has none";
         }
         else {
-            for (int i=0;i<getLecturerCommittees().size();i++) {
-                strCommittes += getLecturerCommittees().get(i).getCommitteeName() + ",";
+            for(String key : getLecturerCommittees().keySet()) {
+                strCommittes += getLecturerCommittees().get(key).getCommitteeName() + ",";
             }
         }
         String departmentName="";
@@ -125,8 +127,8 @@ public class Lecturer implements Serializable {
         if (this.lecturerCommittees.size() != lecturer.getLecturerCommittees().size()) {
             return false;
         }
-        for (int i=0;i<this.lecturerCommittees.size();i++){
-            if (!lecturer.IsCommitteeInLecturerCommittees(this.lecturerCommittees.get(i))) {
+        for (String key : this.lecturerCommittees.keySet()) {
+            if (!lecturer.IsCommitteeInLecturerCommittees(this.lecturerCommittees.get(key))) {
                 result=false;
             }
         }

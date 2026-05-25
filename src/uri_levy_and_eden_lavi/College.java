@@ -1,21 +1,19 @@
 package uri_levy_and_eden_lavi;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.Scanner;
-
+import java.util.*;
 public class College implements Serializable {
     private String collegeName;
-    private ArrayList<Lecturer> lecturersOfCollege;
-    private ArrayList<Committee> committeesOfCollege;
-    private ArrayList<Department> departmentsOfCollege;
+    private Map<String,Lecturer> lecturersOfCollege;
+    private Map<String,Committee> committeesOfCollege;
+    private Map<String,Department> departmentsOfCollege;
 
     public College(String collegeName) {
         this.collegeName = collegeName;
-        lecturersOfCollege = new ArrayList<Lecturer>();
-        committeesOfCollege = new ArrayList<Committee>();
-        departmentsOfCollege = new ArrayList<Department>();
-    }
+        lecturersOfCollege = new HashMap<String,Lecturer>();
+        committeesOfCollege = new HashMap<String,Committee>();
+        departmentsOfCollege = new HashMap<String,Department>();
+        }
 
     public String getCollegeName() {
         return collegeName;
@@ -25,27 +23,27 @@ public class College implements Serializable {
         this.collegeName = collegeName;
     }
 
-    public ArrayList<Lecturer> getLecturersOfCollege() {
+    public Map<String,Lecturer> getLecturersOfCollege() {
         return lecturersOfCollege;
     }
 
-    public void setLecturersOfCollege(ArrayList<Lecturer> lecturersOfCollege) {
+    public void setLecturersOfCollege(Map<String,Lecturer> lecturersOfCollege) {
         this.lecturersOfCollege = lecturersOfCollege;
     }
 
-    public ArrayList<Committee> getCommitteesOfCollege() {
+    public Map<String,Committee> getCommitteesOfCollege() {
         return committeesOfCollege;
     }
 
-    public void setCommitteesOfCollege(ArrayList<Committee> committeesOfCollege) {
+    public void setCommitteesOfCollege(Map<String,Committee> committeesOfCollege) {
         this.committeesOfCollege = committeesOfCollege;
     }
 
-    public ArrayList<Department> getDepartmentsOfCollege() {
+    public Map<String,Department> getDepartmentsOfCollege() {
         return departmentsOfCollege;
     }
 
-    public void setDepartmentsOfCollege(ArrayList<Department> departmentsOfCollege) {
+    public void setDepartmentsOfCollege(Map<String,Department> departmentsOfCollege) {
         this.departmentsOfCollege = departmentsOfCollege;
     }
     public static College GetCollege(String collegeName) {
@@ -71,7 +69,7 @@ public class College implements Serializable {
             System.out.print("Enter number of essays : ");
             int numberOfEssays = scanner.nextInt();
             scanner.nextLine();
-            ArrayList<String> essays = new ArrayList<>();
+            Set<String> essays = new HashSet<>();
             for (int i = 0; i < numberOfEssays; i++) {
                 System.out.print("Enter name of essay : ");
                 String essay = scanner.nextLine();
@@ -95,23 +93,25 @@ public class College implements Serializable {
     }
 
     public void AddLecturer(Lecturer lecturer) throws CustomException {
-        if (lecturer != null && !IsLectureInCollege(lecturer)) {
-            ArrayList<Lecturer> lecturers= getLecturersOfCollege();
-            lecturers.add(lecturer);
+        boolean isLecturerInCollege=getLecturersOfCollege().containsKey(lecturer.getLecturerName());
+        if (lecturer != null && !isLecturerInCollege) {
+            Map<String,Lecturer> lecturers= getLecturersOfCollege();
+            lecturers.put(lecturer.getLecturerName(),lecturer);
             setLecturersOfCollege(lecturers);
-        } else if (IsLectureInCollege(lecturer)) {
+        } else if (isLecturerInCollege) {
             throw new CustomException("Lecturer already exists in this college.");
         }
     }
 
     public void AddCommittee(Committee committee) throws CustomException {
         if (committee != null && committee.getHeadOfCommittee() != null) {
-            if (!IsCommitteeInCollege(committee) && CanBeAHeadOfTheCommittee(committee.getHeadOfCommittee(), committee)) {
-                ArrayList<Committee> committees= getCommitteesOfCollege();
-                committees.add(committee);
+            boolean isCommitteeInCollege=getCommitteesOfCollege().containsKey(committee.getCommitteeName());
+            if (!isCommitteeInCollege&& CanBeAHeadOfTheCommittee(committee.getHeadOfCommittee(), committee)) {
+                Map<String,Committee> committees= getCommitteesOfCollege();
+                committees.put(committee.getCommitteeName(),committee);
                 setCommitteesOfCollege(committees);
                 committee.getHeadOfCommittee().AddCommittee(committee);
-            } else if (IsCommitteeInCollege(committee)) {
+            } else if (isCommitteeInCollege) {
                 throw new CustomException("Committee already exists in this college.");
             } else {
                 throw new CustomException("The head of committee does not meet the criteria.");
@@ -120,35 +120,20 @@ public class College implements Serializable {
             throw new CustomException("The head of committee does not exist in this college.");
         }
     }
-
-    public boolean IsLectureInCollege(Lecturer lecturer) {
-        if (lecturer == null) {
-            return false;
-        }
-        return getLecturersOfCollege().contains(lecturer);
-    }
-
-    public boolean IsCommitteeInCollege(Committee committee) {
-        return  getCommitteesOfCollege().contains(committee);
-    }
-
     public boolean CanBeAHeadOfTheCommittee(Lecturer lecturer, Committee committee) {
         if (lecturer.getLecturerDegree().HeadOfCommitteeRankCheck()) {
-            return !committee.getLecturers().contains(lecturer);
+            return !committee.getLecturers().containsKey(lecturer.getLecturerName());
         }
         return false;
     }
 
     public void AddLecturerToCommittee(String committeeName, String lecturerName) throws CustomException {
-        Lecturer foundLecturer = GetLecturerFromLecturerName(lecturerName);
-        boolean found = false;
+        Lecturer foundLecturer = getLecturersOfCollege().get(lecturerName);
         if (foundLecturer != null) {
-            for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
-                if (getCommitteesOfCollege().get(i) != null && getCommitteesOfCollege().get(i).getCommitteeName().equals(committeeName)) {
-                    found = true;
-                    if (foundLecturer.getLecturerDegree().name().equals(getCommitteesOfCollege().get(i).getCommitteeDegreeLevel().name())) {
-                        if (getCommitteesOfCollege().get(i).AddLecturer(foundLecturer)) {
-                            foundLecturer.AddCommittee(getCommitteesOfCollege().get(i));
+                if (getCommitteesOfCollege().get(committeeName) != null) {
+                    if (foundLecturer.getLecturerDegree().name().equals(getCommitteesOfCollege().get(committeeName).getCommitteeDegreeLevel().name())) {
+                        if (getCommitteesOfCollege().get(committeeName).AddLecturer(foundLecturer)) {
+                            foundLecturer.AddCommittee(getCommitteesOfCollege().get(committeeName));
                             //setCommitteesOfCollege(getCommitteesOfCollege());
                         } else {
                             throw new CustomException("The lecturer already exists in this committee or is head of it.");
@@ -158,25 +143,22 @@ public class College implements Serializable {
                         throw new CustomException("The lecturer degree doesn't match the committee degree level.");
                     }
                 }
-            }
-            if (!found) {
-                throw new CustomException("The committee does not exist in this college.");
-            }
+                else {
+                    throw new CustomException("The committee does not exist in this college.");
+                }
         } else {
             throw new CustomException("The lecturer does not exist in this college.");
         }
     }
 
     public void RemoveLecturerFromCommittee(String committeeName, String lecturerName) throws CustomException {
-        boolean found = false;
-        for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
-            if (getCommitteesOfCollege().get(i) != null && getCommitteesOfCollege().get(i).getCommitteeName().equals(committeeName)) {
-                Lecturer lecturer = GetLecturerFromLecturerName(lecturerName);
-                found = true;
+            Lecturer lecturer=null;
+            if (getCommitteesOfCollege().get(committeeName) != null) {
+                lecturer = getLecturersOfCollege().get(lecturerName);
                 if (lecturer != null) {
-                    if (getCommitteesOfCollege().get(i).IsLecturerInCommittee(lecturer) && !getCommitteesOfCollege().get(i).getHeadOfCommittee().equals(lecturer)) {
+                    if (getCommitteesOfCollege().get(committeeName).IsLecturerInCommittee(lecturer)) {
                         //lecturer.RemoveCommittee(getCommitteesOfCollege().get(i));
-                        getCommitteesOfCollege().get(i).RemoveLecturer(GetLecturerFromLecturerName(lecturerName));
+                        getCommitteesOfCollege().get(committeeName).RemoveLecturer(lecturer);
                     } else {
                         throw new CustomException("The lecturer does not exist in this committee or he is head of it.");
                     }
@@ -184,114 +166,140 @@ public class College implements Serializable {
                     throw new CustomException("The lecturer does not exist in this college.");
                 }
             }
-        }
-        if (!found) {
+        if (lecturer==null) {
             throw new CustomException("The committee does not exist in this college.");
         }
     }
-
-    public Lecturer GetLecturerFromLecturerName(String lecturerName) {
-        for (int i = 0; i < getLecturersOfCollege().size(); i++) {
-            if (getLecturersOfCollege().get(i) != null && getLecturersOfCollege().get(i).getLecturerName().equals(lecturerName)) {
-                return getLecturersOfCollege().get(i);
-            }
-        }
-        return null;
-    }
-
     public void AddLecturerToDepartment(String DepartmentName, String lecturerName) throws CustomException {
-        Lecturer foundLecturer = GetLecturerFromLecturerName(lecturerName);
-        boolean found = false;
+        Lecturer foundLecturer = getLecturersOfCollege().get(lecturerName);
         if (foundLecturer != null) {
-            for (int i = 0; i < getDepartmentsOfCollege().size(); i++) {
-                if (getDepartmentsOfCollege().get(i) != null && getDepartmentsOfCollege().get(i).getDepartmentName().equals(DepartmentName)) {
-                    found = true;
-                    if (getDepartmentsOfCollege().get(i).AddLecturer(foundLecturer)) {
+                if (getDepartmentsOfCollege().containsKey(DepartmentName)) {
+                    if (getDepartmentsOfCollege().get(DepartmentName).AddLecturer(foundLecturer)) {
                         //setCommitteesOfCollege(getCommitteesOfCollege());
-                        foundLecturer.setLecturerDepartment(getDepartmentsOfCollege().get(i));
+                        foundLecturer.setLecturerDepartment(getDepartmentsOfCollege().get(DepartmentName));
                     } else {
                         throw new CustomException("The lecturer already exists in this department.");
                     }
                 }
-            }
-            if (!found) {
-                throw new CustomException("The department does not exist in this college.");
-            }
+                else {
+                    throw new CustomException("The department does not exist in this college.");
+                }
         } else {
             throw new CustomException("The lecturer does not exist in this college.");
         }
     }
 
     public void AddDepartment(Department department) throws CustomException {
-        if (department != null && !IsDepartmentInCollege(department)) {
+        if (department != null && !getDepartmentsOfCollege().containsKey(department.getDepartmentName())) {
             if (department.getNumberOfStudents() >= 0) {
-                ArrayList<Department> departments=getDepartmentsOfCollege();
-                departments.add(department);
+                Map<String,Department> departments=getDepartmentsOfCollege();
+                departments.put(department.getDepartmentName(),department);
                 setDepartmentsOfCollege(departments);
             } else {
                 throw new CustomException("The number of students isn't valid.");
             }
-        } else if (IsDepartmentInCollege(department)) {
+        } else if (department!=null&&getDepartmentsOfCollege().containsKey(department.getDepartmentName())) {
             throw new CustomException("The name of department already exists.");
         }
     }
-
-    public boolean IsDepartmentInCollege(Department department) {
-        if (department == null) {
-            return false;
-        }
-        return getDepartmentsOfCollege().contains(department);
-    }
-
     public double GetAverageWageOfLecturersInCollege() {
         double sum = 0;
-        for (int i = 0; i < getLecturersOfCollege().size(); i++) {
-            if (getLecturersOfCollege().get(i) != null) {
-                sum += getLecturersOfCollege().get(i).getLecturerWage();
+        for (String key : getLecturersOfCollege().keySet()) {
+            if (getLecturersOfCollege().get(key)!=null) {
+                sum+=getLecturersOfCollege().get(key).getLecturerWage();
             }
         }
         if (!getLecturersOfCollege().isEmpty()) {
             return (sum / getLecturersOfCollege().size());
         }
-        return 0;
+        return sum;
     }
-
     public double GetAverageWageOfLecturersInSpecificDepartment(String DepartmentName) throws CustomException {
-        for (int i = 0; i < getDepartmentsOfCollege().size(); i++) {
-            if (getDepartmentsOfCollege().get(i) != null && getDepartmentsOfCollege().get(i).getDepartmentName().equals(DepartmentName)) {
-                return getDepartmentsOfCollege().get(i).GetAveregeWageOfLecturers();
-            }
+        if(getDepartmentsOfCollege().containsKey(DepartmentName)) {
+            return getDepartmentsOfCollege().get(DepartmentName).GetAveregeWageOfLecturers();
         }
         throw new CustomException("The department does not exist in this college.");
     }
 
     public void PrintAllLecturers() {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("how do you want to sort it (1-Name,2-DegreeLevel,3-Wage): ");
+        String sortOption = sc.nextLine();
         System.out.println("////////////////////////////////////////////////////");
         System.out.println("The details of the Lecturers in the college:");
         System.out.println();
         if (getLecturersOfCollege().isEmpty()) {
             System.out.println("No lecturers in this college.");
         } else {
-            for (int i = 0; i < getLecturersOfCollege().size(); i++) {
-                if (getLecturersOfCollege().get(i) != null) {
-                    System.out.println(getLecturersOfCollege().get(i));
-                    System.out.println();
-                }
+
+            Comparator<Lecturer> cmp;
+
+            switch (sortOption) {
+                case "1":
+
+                    cmp = new CompareLecturersByName();
+                    break;
+
+                case "2":
+                    cmp = new CompareLecturersByDegreeLevel();
+                    break;
+
+                case "3":
+                    cmp = new CompareLecturersByWage();
+                    break;
+
+                default:
+                    cmp = new CompareLecturersByName();
+            }
+
+            Set<Lecturer> sortedSet = new TreeSet<>(cmp);
+
+            sortedSet.addAll(
+                    getLecturersOfCollege().values()
+            );
+
+            Iterator<Lecturer> iterator =
+                    sortedSet.iterator();
+
+            while (iterator.hasNext()) {
+                System.out.println(iterator.next());
+                System.out.println();
             }
         }
         System.out.println("////////////////////////////////////////////////////");
     }
 
     public void PrintAllCommittees() {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("how do you want to sort it (1-Name,2-DegreeLevel,3-Number of lecturers): ");
+        String sortOption = sc.nextLine();
+        Comparator<Committee> cmp;
+        switch (sortOption) {
+            case "1":
+                cmp=new CompareCommitteeByCommitteeName();
+                break;
+            case "2":
+                cmp=new CompareCommitteeByCommitteeDegreeLevel();
+                break;
+            case "3":
+                cmp=new CompareCommitteeByLecturersNumber();
+                break;
+            default:
+                cmp=new CompareCommitteeByCommitteeName();
+        }
+        Set<Committee> sortedSet = new TreeSet<>(cmp);
+        sortedSet.addAll(getCommitteesOfCollege().values());
         System.out.println("////////////////////////////////////////////////////");
         System.out.println("The details of the Committees in the college:");
         System.out.println();
         if (getCommitteesOfCollege().isEmpty()) {
             System.out.println("No committees in this college.");
         } else {
-            for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
-                if (getCommitteesOfCollege().get(i) != null) {
-                    System.out.println(getCommitteesOfCollege().get(i));
+            Iterator<Committee> iterator = sortedSet.iterator();
+            while (iterator.hasNext()) {
+                Committee committee = iterator.next();
+                if (committee!= null) {
+                    System.out.println(committee);
                     System.out.println();
                 }
             }
@@ -300,8 +308,8 @@ public class College implements Serializable {
     }
 
     public void ReplaceHeadOfCommittee(String committeeName, String lecturerName) throws CustomException {
-        Lecturer lecturer = GetLecturerByLecturerName(lecturerName);
-        Committee committee = GetCommitteeFromName(committeeName);
+        Lecturer lecturer = getLecturersOfCollege().get(lecturerName);
+        Committee committee = getCommitteesOfCollege().get(committeeName);
         try {
             if (!lecturer.equals(committee.getHeadOfCommittee())) {
                 committee.RemoveLecturer(lecturer);
@@ -319,39 +327,9 @@ public class College implements Serializable {
             throw new CustomException("The committee/Lecturer is not in the college.");
         }
     }
-
-    public Lecturer GetLecturerByLecturerName(String name) {
-        Lecturer lecturer = null;
-        for (int i = 0; i < getLecturersOfCollege().size(); i++) {
-            if (getLecturersOfCollege().get(i) != null && getLecturersOfCollege().get(i).getLecturerName().equals(name)) {
-                lecturer = getLecturersOfCollege().get(i);
-            }
-        }
-        return lecturer;
-    }
-
-    public Department GetDepartmentByName(String name) {
-        Department department = null;
-        for (int i = 0; i < getDepartmentsOfCollege().size(); i++) {
-            if (getDepartmentsOfCollege().get(i) != null && getDepartmentsOfCollege().get(i).getDepartmentName().equals(name)) {
-                department = getDepartmentsOfCollege().get(i);
-            }
-        }
-        return department;
-    }
-
-    public Committee GetCommitteeFromName(String committeeName) {
-        for (int i = 0; i < getCommitteesOfCollege().size(); i++) {
-            if (getCommitteesOfCollege().get(i) != null && getCommitteesOfCollege().get(i).getCommitteeName().equals(committeeName)) {
-                return getCommitteesOfCollege().get(i);
-            }
-        }
-        return null;
-    }
-
     public int CompareBetweenHigherLectures(String lecturerName1, String lecturerName2) throws CustomException {
-        Lecturer l1 = GetLecturerFromLecturerName(lecturerName1);
-        Lecturer l2 = GetLecturerFromLecturerName(lecturerName2);
+        Lecturer l1 = getLecturersOfCollege().get(lecturerName1);
+        Lecturer l2 = getLecturersOfCollege().get(lecturerName2);
         try {
             if (l1.getLecturerDegree().getRank() >= 3 && l2.getLecturerDegree().getRank() >= 3) {
                 LecturerEssaysCompare compare = new LecturerEssaysCompare();
@@ -365,8 +343,8 @@ public class College implements Serializable {
     }
 
     public String CompareBetweenDepartments(String departmentName1, String departmentName2) throws CustomException {
-        Department d1 = GetDepartmentByName(departmentName1);
-        Department d2 = GetDepartmentByName(departmentName2);
+        Department d1 = getDepartmentsOfCollege().get(departmentName1);
+        Department d2 = getDepartmentsOfCollege().get(departmentName2);
         String str = "";
         if (d1!=null && d2!=null) {
             switch (CompareEssaysOfDepartments(d1, d2)) {
@@ -405,7 +383,7 @@ public class College implements Serializable {
         return compare.compare(d1, d2);
     }
     public void CloneCommittee(String committeeName) throws CustomException {
-        Committee committee=GetCommitteeFromName(committeeName);
+        Committee committee= getCommitteesOfCollege().get(committeeName);
         if (committee!=null){
             Committee cloneCommittee = new Committee(committee);
             try{
@@ -423,5 +401,51 @@ public class College implements Serializable {
         else {
             throw new CustomException("Committee doesn't exist.");
         }
+    }
+}
+class CompareLecturersByName implements Comparator<Lecturer>{
+    public int compare(Lecturer l1, Lecturer l2) {
+        return l1.getLecturerName().compareTo(l2.getLecturerName());
+    }
+}
+class CompareLecturersByDegreeLevel implements Comparator<Lecturer>{
+    public int compare(Lecturer l1, Lecturer l2) {
+        int cmp=l1.getLecturerDegree().getRank()-(l2.getLecturerDegree().getRank());
+        if (cmp!=0){
+            return cmp;
+        }
+        return 1;
+    }
+}
+class CompareLecturersByWage implements Comparator<Lecturer>{
+    public int compare(Lecturer l1, Lecturer l2) {
+        boolean cmp =l1.getLecturerWage()>=l2.getLecturerWage();
+        if (cmp){
+            return 1;
+        }
+        return -1;
+    }
+}
+class CompareCommitteeByLecturersNumber implements Comparator<Committee>{
+    public int compare(Committee c1, Committee c2) {
+        int cmp=c1.getLecturers().size()-c2.getLecturers().size();
+        if (cmp!=0){
+            return cmp;
+        }
+        return 1;
+    }
+}
+class CompareCommitteeByCommitteeName implements Comparator<Committee>{
+    public int compare(Committee c1, Committee c2) {
+        return c1.getCommitteeName().compareTo(c2.getCommitteeName());
+    }
+}
+class CompareCommitteeByCommitteeDegreeLevel implements Comparator<Committee>{
+    public int compare(Committee c1, Committee c2) {
+        int cmp=c1.getCommitteeDegreeLevel().getRank()-(c2.getCommitteeDegreeLevel().getRank());
+        if (cmp!=0){
+            return cmp;
+        }
+        return 1;
     }
 }

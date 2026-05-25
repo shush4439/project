@@ -2,16 +2,18 @@ package uri_levy_and_eden_lavi;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Committee implements Serializable {
     private String CommitteeName;
-    private ArrayList<Lecturer> lecturers;
+    private Map<String,Lecturer> lecturers;
     private Lecturer headOfCommittee;
     private DegreeLevel CommitteeDegreeLevel;
 
     public Committee(String CommitteeName,Lecturer headOfCommittee,DegreeLevel committeeDegreeLevel) {
         this.CommitteeName = CommitteeName;
-        this.lecturers = new ArrayList<Lecturer>();
+        this.lecturers = new HashMap<String,Lecturer>();
         this.headOfCommittee = headOfCommittee;
         this.CommitteeDegreeLevel = committeeDegreeLevel;
     }
@@ -19,7 +21,7 @@ public class Committee implements Serializable {
         this.CommitteeName = committee.CommitteeName+"-new";
         this.headOfCommittee = committee.headOfCommittee;
         this.CommitteeDegreeLevel = committee.CommitteeDegreeLevel;
-        this.lecturers = new ArrayList<Lecturer>();
+        this.lecturers = new HashMap<String,Lecturer>();
         for (int i = 0; i < committee.getLecturers().size(); i++) {
             AddLecturer(committee.getLecturers().get(i));
         }
@@ -36,10 +38,10 @@ public class Committee implements Serializable {
     public void setCommitteeName(String committeeName) {
         this.CommitteeName = committeeName;
     }
-    public ArrayList<Lecturer> getLecturers() {
+    public Map<String,Lecturer> getLecturers() {
         return this.lecturers;
     }
-    public void setLecturers(ArrayList<Lecturer> lecturers) {
+    public void setLecturers(Map<String,Lecturer> lecturers) {
         this.lecturers = lecturers;
     }
     public Lecturer getHeadOfCommittee() {
@@ -52,8 +54,8 @@ public class Committee implements Serializable {
     public boolean AddLecturer(Lecturer lecturer) {
         if (lecturer!=null) {
             if (!IsLecturerInCommittee(lecturer) && lecturer!=headOfCommittee) {
-                ArrayList<Lecturer> lecturers=getLecturers();
-                lecturers.add(lecturer);
+                Map<String,Lecturer> lecturers=getLecturers();
+                lecturers.put(lecturer.getLecturerName(),lecturer);
                 setLecturers(lecturers);
                 return true;
             }
@@ -64,13 +66,13 @@ public class Committee implements Serializable {
         if (lecturer ==null) {
             return false;
         }
-        return  getLecturers().contains(lecturer);
+        return  getLecturers().containsKey(lecturer.getLecturerName());
     }
     public boolean RemoveLecturer(Lecturer lecturer) {
         if(IsLecturerInCommittee(lecturer)){
             lecturer.RemoveCommittee(this);
-            ArrayList<Lecturer> lecturers=getLecturers();
-            lecturers.remove(lecturer);
+            Map<String,Lecturer> lecturers=getLecturers();
+            lecturers.remove(lecturer.getLecturerName());
             setLecturers(lecturers);
             return true;
         }
@@ -78,13 +80,13 @@ public class Committee implements Serializable {
     }
     public String toString() {
         String strOfLecturers = "";
-        if (getLecturers().size()==0) {
+        if (getLecturers().isEmpty()) {
             strOfLecturers = "has none";
         }
         else {
-            for ( int i=0;i<getLecturers().size();i++) {
-                if (getLecturers().get(i)!=null) {
-                    strOfLecturers += getLecturers().get(i).getLecturerName() + ",";
+            for ( String key : getLecturers().keySet()) {
+                if (getLecturers().get(key)!=null) {
+                    strOfLecturers += getLecturers().get(key).getLecturerName() + ",";
                 }
             }
         }
@@ -107,8 +109,8 @@ public class Committee implements Serializable {
         ///special cloned lecturer case:
         if ((CommitteeName).equals(other.getCommitteeName()+"-new")) return false;
         ///
-        for (int i=0;i<this.lecturers.size();i++){
-            if (this.lecturers.get(i)!=null&&!other.IsLecturerInCommittee(this.lecturers.get(i))){
+        for (String key : this.lecturers.keySet()) {
+            if (this.lecturers.get(key)!=null&&!other.IsLecturerInCommittee(this.lecturers.get(key))){
                 result=false;
             }
         }

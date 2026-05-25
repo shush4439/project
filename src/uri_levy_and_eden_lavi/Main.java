@@ -5,7 +5,7 @@ import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.util.Arrays;
 import java.util.Scanner;
-//אורי לוי ועדן לביא
+//אורי לוי ושגיב אבוטבול
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -110,7 +110,7 @@ public class Main {
                             }
                         }
                         DegreeLevel degreeLevel = DegreeLevel.valueOf(degreeLevelName);
-                        committee = new Committee(committeeName, college.GetLecturerByLecturerName(headName),degreeLevel);
+                        committee = new Committee(committeeName, college.getLecturersOfCollege().get(headName),degreeLevel);
                         System.out.println();
                         college.AddCommittee(committee);
                         success=true;

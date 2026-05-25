@@ -2,18 +2,20 @@ package uri_levy_and_eden_lavi;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Set;
 
 public class Doctor extends Lecturer implements Serializable {
-    private ArrayList<String> essays;
-    public Doctor(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage,ArrayList<String>essays)
+    private Set<String> essays;
+    public Doctor(String lecturerName,int lecturerId,DegreeLevel lecturerDegree,String degreeName,double lecturerWage,Set<String>essays)
     {
         super(lecturerName,lecturerId,lecturerDegree,degreeName,lecturerWage);
         this.essays=essays;
     }
-    public ArrayList<String> getEssays() {
+    public Set<String> getEssays() {
         return essays;
     }
-    public void setEssays(ArrayList<String> essays) {
+    public void setEssays(Set<String> essays) {
         this.essays = essays;
     }
     public int CountNumberOfEssays(){
@@ -25,12 +27,13 @@ public class Doctor extends Lecturer implements Serializable {
     @Override
     public String toString() {
         String essays="";
-        if (getEssays().size()==0){
+        if (getEssays().isEmpty()){
             essays="has none";
         }
         else {
-            for (int i=0;i<getEssays().size();i++) {
-                essays+=getEssays().get(i)+",";
+            Iterator<String> iterator = getEssays().iterator();
+            while (iterator.hasNext()){
+                essays+=iterator.next();
             }
         }
         return super.toString()+"\n"
