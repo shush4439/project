@@ -103,6 +103,10 @@ public class Lecturer implements Serializable, CollegeStaff {
         return this.lecturerCommittees.containsKey(committee.getCommitteeName());
     }
 
+    public int CountNumberOfEssays() {
+        return 0;
+    }
+
     @Override
     public String toString() {
         String strCommittees;

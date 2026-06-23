@@ -2,8 +2,8 @@ package uri_levy_and_sagiv_abutbul;
 
 import java.io.Serializable;
 import java.util.Collections;
-import java.util.Set;
 import java.util.HashSet;
+import java.util.Set;
 
 @SuppressWarnings("all")
 public class Doctor extends Lecturer implements Serializable {
@@ -22,6 +22,7 @@ public class Doctor extends Lecturer implements Serializable {
         this.essays = essays != null ? new HashSet<>(essays) : new HashSet<>();
     }
 
+    @Override
     public int CountNumberOfEssays() {
         return this.essays.size();
     }

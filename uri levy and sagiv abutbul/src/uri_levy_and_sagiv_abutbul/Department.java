@@ -73,9 +73,7 @@ public class Department implements Serializable {
     public int CountEssaysInDepartment() {
         int count = 0;
         for (Lecturer lecturer : lecturers.values()) {
-            if (lecturer instanceof Doctor) {
-                count += ((Doctor) lecturer).CountNumberOfEssays();
-            }
+            count += lecturer.CountNumberOfEssays();
         }
         return count;
     }
