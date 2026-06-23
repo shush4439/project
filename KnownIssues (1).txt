@@ -1,0 +1,50 @@
+﻿# KnownIssues
+Version: Course 10119, Final Submission  
+Date: June 22, 2026
+
+## Problem/Bug Description
+We are currently not aware of, nor have we encountered, any bugs in the software. All flows, including entity duplication, data persistence, and dynamic state updates, function properly.
+
+------------------------------------------------------------------------
+## PART 1: ASSIGNMENT 1 CHANGES (Data Structure Migration)
+------------------------------------------------------------------------
+
+### College Class
+* Data Structure Optimization: Changed all internal collections (lecturersOfCollege, committeesOfCollege, departmentsOfCollege) from ArrayList to HashMap. This completely eliminates the use of classes implementing the List interface and achieves maximum time efficiency (O(1) lookup complexity), in compliance with the assignment's requirements.
+* Syntax Adjustments: Updated all iteration and search syntax across the class to support map operations rather than list indices.
+* Complexity & Loop Reductions: Removed redundant for loops across multiple lookup methods. Algorithms that previously searched for data in O(n) time complexity now utilize Map.containsKey() and Map.get() to execute in O(1) time.
+* Redundant Method Cleanup: Completely removed utility lookup methods such as IsLecturerInCollege, IsCommitteeInCollege, IsDepartmentInCollege, GetLecturerFromLecturerName, GetDepartmentByName, and GetCommitteeFromName. These became obsolete due to the native API capabilities provided by HashMap.
+
+### Lecturer Class
+* Collection Update: Transformed the inner collection lecturerCommittees from an ArrayList to a Map structure.
+* Syntax Refactoring: Adjusted all class methods to use map-specific methods for registering and modifying lecturer committees.
+
+### Department Class
+* Collection Update: Replaced the ArrayList structure of the lecturers field with a Map.
+* Syntax Refactoring: Rewrote GetAveregeWageOfLecturers, CountEssaysInDepartment, and CountNumberLecturer to stream and iterate over map values rather than traversing list indices.
+
+### Doctor Class
+* Collection Update: Transformed the internal data structure holding the published academic works (essays) from an ArrayList to a Set to enforce item uniqueness.
+* Syntax & Utilities: Updated all internal logic and helper methods (like CountNumberOfEssays) to adapt to the Set API.
+
+### Professor Class
+* Inherited Structure Update: Adjusted the constructor logic to seamlessly forward the newly adopted Set data structure for essays down to the Doctor superclass from which it inherits.
+
+### Committee Class
+* Collection Update: Shifted the committee's lecturers collection from an ArrayList to a Map.
+* Flow Updates: Refactored AddLecturer, IsLecturerInCommittee, and RemoveLecturer to interface natively with the new map structure.
+
+
+------------------------------------------------------------------------
+## PART 2: ASSIGNMENT 2 CHANGES (Architectural Refactoring & SOLID)
+------------------------------------------------------------------------
+
+### Architectural Separation & Design Patterns
+* CollegeDataManager (Persistence Extraction): Extracted all serialization, file input/output (I/O), and persistence logic out of the College class into a dedicated utility manager class (CollegeDataManager). This completely fulfills the Single Responsibility Principle (SRP) by decoupling business logic from storage logic.
+* CollegeFacade (UI & Workflow Orchestration): Centralized all user interactions, console menu scanning, inputs, and business workflow orchestration into a clean Facade layer, separating user interaction from the underlying model.
+* Menu Display Separation: Dedicated all System.out.println and UI layout definitions strictly to the MenuDisplay class, preventing printing and formatting strings from polluting core business classes.
+
+### Object-Oriented Integrity & Defensiveness
+* Comparators Consolidation: Moved all individual sorting algorithms and standalone Comparator classes into nested, static classes within centralized comparator wrappers (LecturerComparator, CommitteeComparator, DepartmentComparator). This follows the Open/Closed Principle (OCP), making the sorting logic closed for modifications but open for extension.
+* Encapsulation & Data Security: Modified all entity getters across College, Committee, Lecturer, and Department to return data wrapped in Collections.unmodifiableMap() or Collections.unmodifiableSet(). This protects internal database records from illegal external modifications or direct bypassing of class invariants.
+* Fail-Fast Error Handling: Reordered the input workflow in the Facade layer to perform early structural lookups, rejecting invalid records (such as assigning a non-existent lecturer as a committee head) before prompting the user for secondary data.

@@ -1,0 +1,235 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam ranksep 80
+skinparam nodesep 60
+
+package uri_levy_and_sagiv_abutbul {
+
+    interface CollegeStaff extends java.io.Serializable {
+        + getLecturerName(): String
+        + getLecturerWage(): double
+    }
+
+    interface DataManager {
+        + loadCollege(collegeName: String): College
+        + void saveCollege(college: College): void
+    }
+
+    class BinaryCollegeDataManager implements DataManager {
+        - {static} FOLDER_NAME: String = "College_Files"
+        + loadCollege(collegeName: String): College
+        + saveCollege(college: College): void
+    }
+
+    enum DegreeLevel implements java.io.Serializable {
+        FIRST_DIPLOMA
+        SECOND_DIPLOMA
+        DOCTOR
+        PROFESSOR
+        - rank: int
+        ~ DegreeLevel(rank: int)
+        + getRank(): int
+        + HeadOfCommitteeRankCheck(): boolean
+        + {static} IsValidInput(input: String): String
+    }
+
+    class College implements java.io.Serializable {
+        - lecturersOfCollege: Map<String, CollegeStaff>
+        - committeesOfCollege: Map<String, Committee>
+        - departmentsOfCollege: Map<String, Department>
+        
+        + College(collegeName: String)
+        + getCollegeName(): String
+        + getLecturersOfCollege(): Map<String, CollegeStaff>
+        + getCommitteesOfCollege(): Map<String, Committee>
+        + getDepartmentsOfCollege(): Map<String, Department>
+        + AddLecturer(lecturer: Lecturer): void
+        + AddCommittee(committee: Committee): void
+        + CanBeAHeadOfTheCommittee(lecturer: Lecturer, committee: Committee): boolean
+        + AddLecturerToCommittee(committeeName: String, lecturerName: String): void
+        + RemoveLecturerFromCommittee(committeeName: String, lecturerName: String): void
+        + AddLecturerToDepartment(departmentName: String, lecturerName: String): void
+        + AddDepartment(department: Department): void
+        + GetAverageWageOfLecturersInCollege(): double
+        + GetAverageWageOfLecturersInSpecificDepartment(departmentName: String): double
+        + getSortedLecturers(sortOption: String): List<Lecturer>
+        + getSortedCommittees(sortOption: String): List<Committee>
+        + ReplaceHeadOfCommittee(committeeName: String, lecturerName: String): void
+        + CompareBetweenHigherLectures(lecturerName1: String, lecturerName2: String): int
+        + CompareBetweenDepartments(departmentName1: String, departmentName2: String): String
+        + CompareEssaysOfDepartments(d1: Department, d2: Department): int
+        + CompareNumLecturersOfDepartments(d1: Department, d2: Department): int
+        + AddClonedCommittee(originalName: String, newName: String): void
+    }
+
+    class Lecturer implements java.io.Serializable, CollegeStaff {
+        - lecturerName: String
+        - lecturerId: int
+        - lecturerDegree: DegreeLevel
+        - degreeName: String
+        - lecturerWage: double
+        - lecturerDepartment: Department
+        - lecturerCommittees: Map<String, Committee>
+        + Lecturer(lecturerName: String, lecturerId: int, lecturerDegree: DegreeLevel, degreeName: String, lecturerWage: double)
+        + getLecturerCommittees(): Map<String, Committee>
+        + setLecturerCommittees(lecturerCommittees: Map<String, Committee>): void
+        + getLecturerName(): String
+        + setLecturerName(lecturerName: String): void
+        + getLecturerId(): int
+        + setLecturerId(lecturerId: int): void
+        + getLecturerDegree(): DegreeLevel
+        + setLecturerDegree(lecturerDegree: DegreeLevel): void
+        + getDegreeName(): String
+        + setDegreeName(degreeName: String): void
+        + getLecturerWage(): double
+        + setLecturerWage(lecturerWage: double): void
+        + getLecturerDepartment(): Department
+        + setLecturerDepartment(lecturerDepartment: Department): void
+        + AddCommittee(committee: Committee): boolean
+        + RemoveCommittee(committee: Committee): void
+        + IsCommitteeInLecturerCommittees(committee: Committee): boolean
+        + toString(): String
+        + equals(obj: Object): boolean
+    }
+
+    class Doctor extends Lecturer implements java.io.Serializable {
+        - essays: Set<String>
+        + Doctor(lecturerName: String, lecturerId: int, lecturerDegree: DegreeLevel, degreeName: String, lecturerWage: double, essays: Set<String>)
+        + getEssays(): Set<String>
+        + setEssays(essays: Set<String>): void
+        + CountNumberOfEssays(): int
+        + IsEssayInLecturer(essayName: String): boolean
+        + toString(): String
+    }
+
+    class Professor extends Doctor implements java.io.Serializable {
+        - theCollegeProfessor: String
+        + Professor(lecturerName: String, lecturerId: int, lecturerDegree: DegreeLevel, degreeName: String, lecturerWage: double, essays: Set<String>, theCollegeProfessor: String)
+        + getTheCollegeProfessor(): String
+        + setTheCollegeProfessor(theCollegeProfessor: String): void
+        + toString(): String
+        + equals(obj: Object): boolean
+    }
+
+    class Department implements java.io.Serializable {
+        - departmentName: String
+        - numberOfStudents: int
+        - lecturers: Map<String, Lecturer>
+        + Department(departmentName: String, numberOfStudents: int)
+        + getDepartmentName(): String
+        + setDepartmentName(departmentName: String): void
+        + getNumberOfStudents(): int
+        + setNumberOfStudents(numberOfStudents: int): void
+        + getLecturers(): Map<String, Lecturer>
+        + setLecturers(lecturers: Map<String, Lecturer>): void
+        + AddLecturer(lecturer: Lecturer): boolean
+        + IsLecturerInDepartment(lecturer: Lecturer): boolean
+        + GetAveregeWageOfLecturers(): double
+        + CountEssaysInDepartment(): int
+        + CountNumberLecturer(): int
+        + toString(): String
+        + equals(obj: Object): boolean
+    }
+
+    class Committee implements java.io.Serializable {
+        - committeeName: String
+        - lecturers: Map<String, Lecturer>
+        - headOfCommittee: Lecturer
+        - committeeDegreeLevel: DegreeLevel
+        + Committee(committeeName: String, headOfCommittee: Lecturer, committeeDegreeLevel: DegreeLevel)
+        + Committee(committee: Committee)
+        + getCommitteeDegreeLevel(): DegreeLevel
+        + setCommitteeDegreeLevel(committeeDegreeLevel: DegreeLevel): void
+        + getCommitteeName(): String
+        + setCommitteeName(committeeName: String): void
+        + getLecturers(): Map<String, Lecturer>
+        + setLecturers(lecturers: Map<String, Lecturer>): void
+        + getHeadOfCommittee(): Lecturer
+        + setHeadOfCommittee(headOfCommittee: Lecturer): void
+        + AddLecturer(lecturer: Lecturer): boolean
+        + IsLecturerInCommittee(lecturer: Lecturer): boolean
+        + RemoveLecturer(lecturer: Lecturer): boolean
+        + toString(): String
+        + equals(obj: Object): boolean
+    }
+
+    class CollegeFacade {
+        - sc: Scanner
+        - menuDisplay: MenuDisplay
+        - college: College
+        - collegeName: String
+        - dataManager: DataManager
+        + Start(): void
+        - handleCreateLecturer(): void
+        - handleCreateCommittee(): void
+        - handleAssignLecturerToCommittee(): void
+        - handleReplaceHeadOfCommittee(): void
+        - handleRemoveLecturerFromCommittee(): void
+        - handleCreateDepartment(): void
+        - handlePrintDepartmentAverageSalary(): void
+        - handleAssignLecturerToDepartment(): void
+        - handleCompareLecturersByEssays(): void
+        - handleCompareDepartments(): void
+        - handleCloneCommittee(): void
+    }
+
+    class MenuDisplay {
+        + printMainMenu(): void
+        + printPromptExitMenu(): void
+        + printPromptChooseAgain(): void
+        + printPromptRequestName(target: String): void
+        + printPromptLecturerID(): void
+        + printPromptDegreeLevel(target: String): void
+        + printPromptLecturerWage(): void
+        + printPromptLecturerDegreeName(): void
+        + printPromptAddTargetToTargetAcception(added: String, target: String): void
+        + printPromptHeadOfCommittee(lecturer: String, committee: String): void
+        + printPromptRemoveLecturerFromCommittee(lecturer: String, committee: String): void
+        + printPromptAverageSalaryOfTarget(target: String, averageSalary: double): void
+        + printPromptCustomException(message: String): void
+        + printPromptAddTargetToTargetAcception(addedType: String, addedName: String, target: String): void
+        + printPromptComparisonBetweenTwo(whosLarger: int, type: String, criterion: String): void
+        + printAllLecturers(lecturers: Collection<Lecturer>): void
+        + printAllCommittees(committees: Collection<Committee>): void
+    }
+
+    class CustomException extends java.lang.Exception {
+        + CustomException(message: String)
+    }
+}
+
+package uri_levy_and_sagiv_abutbul.Comparators {
+    class LecturerComparator {
+        + {static} class ByName
+        + {static} class ByWage
+    }
+    class CommitteeComparator {
+        + {static} class ByName
+        + {static} class ByLecturersCount
+    }
+    class DepartmentComparator {
+        + {static} class ByLecturers
+        + {static} class ByEssays
+    }
+}
+
+CollegeFacade --> College : college >
+CollegeFacade --> MenuDisplay : menuDisplay >
+CollegeFacade --> DataManager : dataManager >
+
+College "1" --> "0..*" CollegeStaff : lecturersOfCollege >
+College "1" --> "0..*" Committee : committeesOfCollege >
+College "1" --> "0..*" Department : departmentsOfCollege >
+
+Department "1" o-- "0..*" Lecturer : lecturers >
+Committee "1" o-- "0..*" Lecturer : lecturers >
+
+Committee "1" --> "1" Lecturer : headOfCommittee >
+
+Lecturer "0..*" --> "1" Department : lecturerDepartment >
+Lecturer "1" --> "0..*" Committee : lecturerCommittees >
+
+Lecturer ..> DegreeLevel : holds >
+Committee ..> DegreeLevel : committeeDegreeLevel >
+
+@endum
