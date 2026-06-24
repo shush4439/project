@@ -4,7 +4,6 @@ import java.io.*;
 import java.util.*;
 
 import uri_levy_and_sagiv_abutbul.Comparators.LecturerComparators.*;
-import uri_levy_and_sagiv_abutbul.Comparators.DepartmentComparator;
 import uri_levy_and_sagiv_abutbul.Comparators.CommitteeComparators.*;
 import uri_levy_and_sagiv_abutbul.Comparators.DepartmentComparators.*;
 @SuppressWarnings("all")
@@ -287,12 +286,12 @@ public class College implements Serializable {
     }
 
     public int CompareEssaysOfDepartments(Department d1,Department d2) {
-        DepartmentComparator.ByEssays compare = new DepartmentComparator.ByEssays();
+        DepartmentComparatorByEssays compare = new DepartmentComparatorByEssays();
         return compare.compare(d1, d2);
     }
 
     public int CompareNumLecturersOfDepartments(Department d1,Department d2){
-        DepartmentComparator.ByLecturers compare = new DepartmentComparator.ByLecturers();
+        DepartmentComparatorByLecturers compare = new DepartmentComparatorByLecturers();
         return compare.compare(d1, d2);
     }
 
