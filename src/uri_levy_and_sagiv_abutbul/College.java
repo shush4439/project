@@ -3,9 +3,10 @@ package uri_levy_and_sagiv_abutbul;
 import java.io.*;
 import java.util.*;
 
-import uri_levy_and_sagiv_abutbul.Comparators.CommitteeComparator;
+import uri_levy_and_sagiv_abutbul.Comparators.LecturerComparators.*;
 import uri_levy_and_sagiv_abutbul.Comparators.DepartmentComparator;
-import uri_levy_and_sagiv_abutbul.Comparators.LecturerComparator;
+import uri_levy_and_sagiv_abutbul.Comparators.CommitteeComparators.*;
+import uri_levy_and_sagiv_abutbul.Comparators.DepartmentComparators.*;
 @SuppressWarnings("all")
 public class College implements Serializable {
     private String collegeName;
@@ -183,16 +184,16 @@ public class College implements Serializable {
         
         switch (sortOption) {
             case "1": 
-                cmp = new LecturerComparator.ByName(); 
+                cmp = new LecturerComparatorByName(); 
                 break;
             case "2": 
-                cmp = new LecturerComparator.ByDegreeLevel(); 
+                cmp = new LecturerComparatorByDegreeLevel(); 
                 break;
             case "3": 
-                cmp = new LecturerComparator.ByWage(); 
+                cmp = new LecturerComparatorByWage(); 
                 break;
             default:  
-                cmp = new LecturerComparator.ByName();
+                cmp = new LecturerComparatorByName();
         }
 
         List<Lecturer> sortedList = new ArrayList<>();
@@ -211,16 +212,16 @@ public class College implements Serializable {
         
         switch (sortOption) {
             case "1":
-                cmp = new CommitteeComparator.ByName();
+                cmp = new CommitteeComparatorByName();
                 break;
             case "2":
-                cmp = new CommitteeComparator.ByDegreeLevel();
+                cmp = new CommitteeComparatorByDegreeLevel();
                 break;
             case "3":
-                cmp = new CommitteeComparator.ByLecturersNumber();
+                cmp = new CommitteeComparatorByLecturersNumber();
                 break;
             default:
-                cmp = new CommitteeComparator.ByName();
+                cmp = new CommitteeComparatorByName();
         }
 
         List<Committee> sortedList = new ArrayList<>(committeesOfCollege.values());
@@ -281,7 +282,7 @@ public class College implements Serializable {
             throw new CustomException("One or more of the lecturers are not doctor/professor.");
         }
         
-        LecturerComparator.ByEssays compare = new LecturerComparator.ByEssays();
+        LecturerComparatorByEssays compare = new LecturerComparatorByEssays();
         return compare.compare(l1, l2);
     }
 
