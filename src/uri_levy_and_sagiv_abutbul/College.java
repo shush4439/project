@@ -6,10 +6,14 @@ import java.util.*;
 import uri_levy_and_sagiv_abutbul.Comparators.LecturerComparators.*;
 import uri_levy_and_sagiv_abutbul.Comparators.CommitteeComparators.*;
 import uri_levy_and_sagiv_abutbul.Comparators.DepartmentComparators.*;
+import uri_levy_and_sagiv_abutbul.Interfaces.CollegeStaff;
+import uri_levy_and_sagiv_abutbul.Interfaces.CommitteeMember;
+import uri_levy_and_sagiv_abutbul.Interfaces.DepartmentMember;
+
 @SuppressWarnings("all")
 public class College implements Serializable {
     private String collegeName;
-    private Map<String,CollegeStaff> lecturersOfCollege;
+    private Map<String, CollegeStaff> lecturersOfCollege;
     private Map<String,Committee> committeesOfCollege;
     private Map<String,Department> departmentsOfCollege;
 
@@ -72,64 +76,56 @@ public class College implements Serializable {
         if (lecturer == null || committee == null) {
             return false;
         }
-        if (lecturer.getLecturerDegree().HeadOfCommitteeRankCheck()) {
-            return !committee.IsLecturerInCommittee(lecturer);
+        if (committee.HeadOfCommitteeRankCheck(lecturer)) {
+            return !committee.IsMemeberInCommittee(lecturer);
         }
         return false;
     }
 
-    public void AddLecturerToCommittee(String committeeName, String lecturerName) throws CustomException {
-        CollegeStaff foundStaff = lecturersOfCollege.get(lecturerName);
+    public void AddMemberToCommittee(String committeeName, String lecturerName) throws CustomException {
+        CommitteeMember foundMember= (CommitteeMember) lecturersOfCollege.get(lecturerName);
         Committee foundCommittee = committeesOfCollege.get(committeeName);
-        if (foundStaff == null) throw new CustomException("The lecturer does not exist in this college.");
+        if (foundMember == null) throw new CustomException("The Member does not exist in this college.");
         if (foundCommittee == null) throw new CustomException("The committee does not exist in this college.");
-        if (!(foundStaff instanceof Lecturer)) {
-            throw new CustomException("The staff member is not a lecturer and cannot be in a committee.");
-        }
-        Lecturer foundLecturer = (Lecturer)foundStaff;
+        Lecturer foundLecturer = (Lecturer)foundMember;
         if (!foundLecturer.getLecturerDegree().name().equals(foundCommittee.getCommitteeDegreeLevel().name()))
-            throw new CustomException("The lecturer degree doesn't match the committee degree level.");
-        if (!foundCommittee.AddLecturer(foundLecturer))
-            throw new CustomException("The lecturer already exists in this committee or is head of it.");
+            throw new CustomException("The member degree doesn't match the committee degree level.");
+        if (!foundCommittee.AddMember(foundLecturer))
+            throw new CustomException("The member already exists in this committee or is head of it.");
 
         foundLecturer.AddCommittee(foundCommittee);
     }
 
-    public void RemoveLecturerFromCommittee(String committeeName, String lecturerName) throws CustomException {
+    public void RemoveMemberFromCommittee(String committeeName, String lecturerName) throws CustomException {
         Committee foundCommittee = committeesOfCollege.get(committeeName);
         if (foundCommittee == null) {
             throw new CustomException("The committee does not exist in this college.");
         }
 
-        CollegeStaff foundStaff = lecturersOfCollege.get(lecturerName);
-        if (foundStaff == null) {
-            throw new CustomException("The lecturer does not exist in this college.");
+        CommitteeMember foundMember =(CommitteeMember) lecturersOfCollege.get(lecturerName);
+        if (foundMember == null) {
+            throw new CustomException("The member does not exist in this college.");
         }
 
-        if (!(foundStaff instanceof Lecturer)) {
-            throw new CustomException("The staff member is not a lecturer.");
+        if (!(foundMember instanceof Lecturer)) {
+            throw new CustomException("The member is not a lecturer.");
         }
 
-        Lecturer foundLecturer = (Lecturer) foundStaff;
+        Lecturer foundLecturer = (Lecturer) foundMember;
 
-        if (!foundCommittee.IsLecturerInCommittee(foundLecturer)) {
-            throw new CustomException("The lecturer does not exist in this committee or he is head of it.");
+        if (!foundCommittee.IsMemeberInCommittee(foundLecturer)) {
+            throw new CustomException("The member does not exist in this committee or he is head of it.");
         }
 
-        foundCommittee.RemoveLecturer(foundLecturer);
+        foundCommittee.RemoveMember(foundLecturer);
     }
 
     public void AddLecturerToDepartment(String departmentName, String lecturerName) throws CustomException {
-        CollegeStaff foundStaff = lecturersOfCollege.get(lecturerName);
-        if (foundStaff == null) {
-            throw new CustomException("The lecturer does not exist in this college.");
+        DepartmentMember foundMember = (DepartmentMember) lecturersOfCollege.get(lecturerName);
+        if (foundMember == null) {
+            throw new CustomException("The member does not exist in this college.");
         }
-
-        if (!(foundStaff instanceof Lecturer)) {
-            throw new CustomException("The staff member is not a lecturer.");
-        }
-
-        Lecturer foundLecturer = (Lecturer) foundStaff;
+        Lecturer foundLecturer = (Lecturer) foundMember;
 
         Department foundDepartment = departmentsOfCollege.get(departmentName);
         if (foundDepartment == null) {
@@ -137,7 +133,7 @@ public class College implements Serializable {
         }
 
         if (!foundDepartment.AddLecturer(foundLecturer)) {
-            throw new CustomException("The lecturer already exists in this department.");
+            throw new CustomException("The member already exists in this department.");
         }
 
         foundLecturer.setLecturerDepartment(foundDepartment);
@@ -170,7 +166,7 @@ public class College implements Serializable {
         return sum / lecturersOfCollege.size();
     }
 
-    public double GetAverageWageOfLecturersInSpecificDepartment(String departmentName) throws CustomException {
+    public double GetAverageWageOfMembersInSpecificDepartment(String departmentName) throws CustomException {
         Department foundDepartment = departmentsOfCollege.get(departmentName);
         if (foundDepartment == null) {
             throw new CustomException("The department does not exist in this college.");
@@ -217,7 +213,7 @@ public class College implements Serializable {
                 cmp = new CommitteeComparatorByDegreeLevel();
                 break;
             case "3":
-                cmp = new CommitteeComparatorByLecturersNumber();
+                cmp = new CommitteeComparatorByMembersNumber();
                 break;
             default:
                 cmp = new CommitteeComparatorByName();
@@ -229,29 +225,29 @@ public class College implements Serializable {
     }
 
     public void ReplaceHeadOfCommittee(String committeeName, String lecturerName) throws CustomException {
-        CollegeStaff foundStaff = lecturersOfCollege.get(lecturerName);
+        CommitteeMember foundMember = (CommitteeMember) lecturersOfCollege.get(lecturerName);
         Committee committee = committeesOfCollege.get(committeeName);
         
-        if (foundStaff == null || committee == null) {
-            throw new CustomException("The committee/Lecturer is not in the college.");
+        if (foundMember == null || committee == null) {
+            throw new CustomException("The committee/member is not in the college.");
         }
 
-        if (!(foundStaff instanceof Lecturer)) {
+        if (!(foundMember instanceof Lecturer)) {
             throw new CustomException("The staff member is not a lecturer.");
         }
 
-        Lecturer newHead = (Lecturer) foundStaff;
+        Lecturer newHead = (Lecturer) foundMember;
         Lecturer oldHead = committee.getHeadOfCommittee();
 
         if (newHead.equals(oldHead)) {
-            throw new CustomException("The lecturer is already head of this committee.");
+            throw new CustomException("The member is already head of this committee.");
         }
 
-        committee.RemoveLecturer(newHead);
+        committee.RemoveMember(newHead);
 
         if (!CanBeAHeadOfTheCommittee(newHead, committee)) {
-            committee.AddLecturer(newHead);
-            throw new CustomException("The lecturer does not meet the criteria.");
+            committee.AddMember(newHead);
+            throw new CustomException("The member does not meet the criteria.");
         }
         
         newHead.AddCommittee(committee);
@@ -290,8 +286,8 @@ public class College implements Serializable {
         return compare.compare(d1, d2);
     }
 
-    public int CompareNumLecturersOfDepartments(Department d1,Department d2){
-        DepartmentComparatorByLecturers compare = new DepartmentComparatorByLecturers();
+    public int CompareNumMembersOfDepartments(Department d1,Department d2){
+        DepartmentComparatorByMembers compare = new DepartmentComparatorByMembers();
         return compare.compare(d1, d2);
     }
 
@@ -311,9 +307,9 @@ public class College implements Serializable {
 
         committeesOfCollege.put(newName, cloneCommittee);
 
-        for (Lecturer lecturer : cloneCommittee.getLecturers().values()) {
-            if (lecturer != null) {
-                lecturer.AddCommittee(cloneCommittee);
+        for (CommitteeMember member : cloneCommittee.getMembers().values()) {
+            if (member != null) {
+                member.AddCommittee(cloneCommittee);
             }
         }
     }

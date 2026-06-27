@@ -1,5 +1,7 @@
 package uri_levy_and_sagiv_abutbul;
 
+import uri_levy_and_sagiv_abutbul.Interfaces.CommitteeMember;
+
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.HashMap;
@@ -9,13 +11,14 @@ import java.util.Objects;
 @SuppressWarnings("all")
 public class Committee implements Serializable {
     private String committeeName;
-    private Map<String, Lecturer> lecturers;
+    private Map<String, CommitteeMember> CommitteeMembers;
     private Lecturer headOfCommittee;
     private DegreeLevel committeeDegreeLevel;
+    private static final int HeadOfCommitteeMinDegreeLevel = 2;
 
     public Committee(String committeeName, Lecturer headOfCommittee, DegreeLevel committeeDegreeLevel) {
         this.committeeName = committeeName;
-        this.lecturers = new HashMap<>();
+        this.CommitteeMembers = new HashMap<>();
         this.headOfCommittee = headOfCommittee;
         this.committeeDegreeLevel = committeeDegreeLevel;
     }
@@ -24,11 +27,11 @@ public class Committee implements Serializable {
         this.committeeName = committee.committeeName + "-new";
         this.headOfCommittee = committee.headOfCommittee;
         this.committeeDegreeLevel = committee.committeeDegreeLevel;
-        this.lecturers = new HashMap<>();
-        
-        for (Lecturer lecturer : committee.getLecturers().values()) {
-            if (lecturer != null) {
-                AddLecturer(lecturer);
+        this.CommitteeMembers = new HashMap<>();
+
+        for (CommitteeMember member : committee.getMembers().values()) {
+            if (member != null) {
+                AddMember(member);
             }
         }
     }
@@ -49,12 +52,12 @@ public class Committee implements Serializable {
         this.committeeName = committeeName;
     }
 
-    public Map<String, Lecturer> getLecturers() {
-        return Collections.unmodifiableMap(this.lecturers);
+    public Map<String, CommitteeMember> getMembers() {
+        return Collections.unmodifiableMap(this.CommitteeMembers);
     }
 
-    public void setLecturers(Map<String, Lecturer> lecturers) {
-        this.lecturers = lecturers != null ? new HashMap<>(lecturers) : new HashMap<>();
+    public void setMembers(Map<String, CommitteeMember> committeeMembers) {
+        this.CommitteeMembers = committeeMembers != null ? new HashMap<>(committeeMembers) : new HashMap<>();
     }
 
     public Lecturer getHeadOfCommittee() {
@@ -65,27 +68,34 @@ public class Committee implements Serializable {
         this.headOfCommittee = headOfCommittee;
     }
 
-    public boolean AddLecturer(Lecturer lecturer) {
-        if (lecturer != null) {
-            if (!IsLecturerInCommittee(lecturer) && lecturer != headOfCommittee) {
-                this.lecturers.put(lecturer.getLecturerName(), lecturer);
+    public boolean AddMember(CommitteeMember member) {
+        if (member != null) {
+            if (!IsMemeberInCommittee(member) && member != headOfCommittee) {
+                this.CommitteeMembers.put(member.getMemberName(), member);
                 return true;
             }
         }
         return false;
     }
 
-    public boolean IsLecturerInCommittee(Lecturer lecturer) {
-        if (lecturer == null) {
+    public boolean IsMemeberInCommittee(CommitteeMember member) {
+        if (member == null) {
             return false;
         }
-        return this.lecturers.containsKey(lecturer.getLecturerName());
+        return this.CommitteeMembers.containsKey(member.getMemberName());
     }
 
-    public boolean RemoveLecturer(Lecturer lecturer) {
-        if (IsLecturerInCommittee(lecturer)) {
-            lecturer.RemoveCommittee(this);
-            this.lecturers.remove(lecturer.getLecturerName());
+    public boolean RemoveMember(CommitteeMember member) {
+        if (IsMemeberInCommittee(member)) {
+            member.RemoveCommittee(this);
+            this.CommitteeMembers.remove(member.getMemberName());
+            return true;
+        }
+        return false;
+    }
+
+    public boolean HeadOfCommitteeRankCheck(Lecturer Member) {
+        if ((Member.getLecturerDegree().getRank()) > HeadOfCommitteeMinDegreeLevel) {
             return true;
         }
         return false;
@@ -93,19 +103,19 @@ public class Committee implements Serializable {
 
     @Override
     public String toString() {
-        StringBuilder strOfLecturers = new StringBuilder();
-        if (this.lecturers.isEmpty()) {
-            strOfLecturers.append("has none");
+        StringBuilder strOfMembers = new StringBuilder();
+        if (this.CommitteeMembers.isEmpty()) {
+            strOfMembers.append("has none");
         } else {
-            for (String key : this.lecturers.keySet()) {
-                if (this.lecturers.get(key) != null) {
-                    strOfLecturers.append(this.lecturers.get(key).getLecturerName()).append(",");
+            for (String key : this.CommitteeMembers.keySet()) {
+                if (this.CommitteeMembers.get(key) != null) {
+                    strOfMembers.append(this.CommitteeMembers.get(key).getMemberName()).append(",");
                 }
             }
         }
         return "Committee Details:\n" +
                 "  Name         : " + committeeName + "\n" +
-                "  Lecturers in the committee: " + strOfLecturers + "\n" +
+                "  Members in the committee: " + strOfMembers + "\n" +
                 "  Committee Level : " + committeeDegreeLevel.name() + "\n" +
                 "  Head of Committee Details   : \n" +
                 (headOfCommittee != null ? headOfCommittee.toString() : "None");
@@ -115,13 +125,13 @@ public class Committee implements Serializable {
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        
+
         Committee other = (Committee) obj;
-        
+
         if (!Objects.equals(this.committeeName, other.committeeName)) return false;
         if (!Objects.equals(this.committeeDegreeLevel, other.committeeDegreeLevel)) return false;
         if (!Objects.equals(this.headOfCommittee, other.headOfCommittee)) return false;
-        
-        return Objects.equals(this.lecturers, other.lecturers);
+
+        return Objects.equals(this.CommitteeMembers, other.CommitteeMembers);
     }
 }

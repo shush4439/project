@@ -1,8 +1,8 @@
-package uri_levy_and_sagiv_abutbul;
+package uri_levy_and_sagiv_abutbul.Interfaces;
 
 import java.io.Serializable;
 
 public interface CollegeStaff extends Serializable {
-    String getLecturerName();
+    String getMemberName();
     double getLecturerWage();
 }

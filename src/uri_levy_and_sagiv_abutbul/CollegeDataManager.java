@@ -1,5 +1,7 @@
 package uri_levy_and_sagiv_abutbul;
 
+import uri_levy_and_sagiv_abutbul.Interfaces.DataManager;
+
 import java.io.*;
 
 public class CollegeDataManager implements DataManager {

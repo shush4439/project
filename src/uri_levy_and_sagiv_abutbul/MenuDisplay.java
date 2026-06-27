@@ -8,15 +8,15 @@ public class MenuDisplay {
                 "0-exit \n" +
                 "1-Add lecturer \n"+
                 "2-Add committee \n"+
-                "3-Assigning a lecturer to a committee \n"+
+                "3-Assigning a Member to a committee \n"+
                 "4-Update head of committee\n"+
-                "5-Remove a Lecturer from a committee\n"+
+                "5-Remove a Member from a committee\n"+
                 "6-Add study department \n"+
                 "7-Showing the average salaries of all lecturers at the college \n"+
                 "8-Displaying the average salaries of all lecturers belonging to a specific department\n"+
                 "9-View the full details of all lecturers\n"+
                 "10-View full details of all committees\n"+
-                "11-Assigning a lecturer to a department\n"+
+                "11-Assigning a Member to a department\n"+
                 "12-Comparison between Dr./Professors based on the number of their articles\n"+
                 "13-Comparison between Departments\n"+
                 "14-Committee data duplication\n" +

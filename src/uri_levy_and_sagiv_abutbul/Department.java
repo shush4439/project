@@ -1,5 +1,7 @@
 package uri_levy_and_sagiv_abutbul;
 
+import uri_levy_and_sagiv_abutbul.Interfaces.DepartmentMember;
+
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.HashMap;
@@ -10,12 +12,12 @@ import java.util.Objects;
 public class Department implements Serializable {
     private String departmentName;
     private int numberOfStudents;
-    private Map<String, Lecturer> lecturers;
+    private Map<String, DepartmentMember> DepartmentMembers;
 
     public Department(String departmentName, int numberOfStudents) {
         this.departmentName = departmentName;
         this.numberOfStudents = numberOfStudents;
-        this.lecturers = new HashMap<String, Lecturer>();
+        this.DepartmentMembers = new HashMap<String, DepartmentMember>();
     }
 
     public String getDepartmentName() {
@@ -30,67 +32,69 @@ public class Department implements Serializable {
         return numberOfStudents;
     }
 
-    public void setNumberOfStudents(int numberOfStudents) {
+    public void setNotebookStudents(int numberOfStudents) {
         this.numberOfStudents = numberOfStudents;
     }
 
-    public Map<String, Lecturer> getLecturers() {
-        return Collections.unmodifiableMap(lecturers);
+    public Map<String, DepartmentMember> getLecturers() {
+        return Collections.unmodifiableMap(this.DepartmentMembers);
     }
 
-    public void setLecturers(Map<String, Lecturer> lecturers) {
-        this.lecturers = lecturers != null ? new HashMap<>(lecturers) : new HashMap<>();
+    public void setLecturers(Map<String, DepartmentMember> departmentMembers) {
+        this.DepartmentMembers = departmentMembers != null ? new HashMap<>(departmentMembers) : new HashMap<>();
     }
 
-    public boolean AddLecturer(Lecturer lecturer) {
-        if (lecturer != null && !IsLecturerInDepartment(lecturer)) {
-            this.lecturers.put(lecturer.getLecturerName(), lecturer);
+    public boolean AddLecturer(DepartmentMember member) {
+        if (member != null && !IsLecturerInDepartment(member)) {
+            this.DepartmentMembers.put(member.getMemberName(), member);
             return true;
         }
         return false;
     }
 
-    public boolean IsLecturerInDepartment(Lecturer lecturer) {
-        if (lecturer == null) {
+    public boolean IsLecturerInDepartment(DepartmentMember member) {
+        if (member == null) {
             return false;
         }
-        return this.lecturers.containsKey(lecturer.getLecturerName());
+        return this.DepartmentMembers.containsKey(member.getMemberName());
     }
 
     public double GetAveregeWageOfLecturers() {
-        if (lecturers.isEmpty()) {
+        if (this.DepartmentMembers.isEmpty()) {
             return 0;
         }
         double sum = 0;
-        for (Lecturer lecturer : lecturers.values()) {
-            if (lecturer != null) {
-                sum += lecturer.getLecturerWage();
+        for (DepartmentMember member : this.DepartmentMembers.values()) {
+            if (member != null) {
+                sum += member.getLecturerWage();
             }
         }
-        return sum / lecturers.size();
+        return sum / this.DepartmentMembers.size();
     }
 
     public int CountEssaysInDepartment() {
         int count = 0;
-        for (Lecturer lecturer : lecturers.values()) {
-            count += lecturer.CountNumberOfEssays();
+        for (DepartmentMember member : this.DepartmentMembers.values()) {
+            if (member != null) {
+                count += member.CountNumberOfEssays();
+            }
         }
         return count;
     }
 
     public int CountNumberLecturer() {
-        return lecturers.size();
+        return this.DepartmentMembers.size();
     }
 
     @Override
     public String toString() {
         StringBuilder strOfLecturers = new StringBuilder();
-        if (lecturers.isEmpty()) {
+        if (this.DepartmentMembers.isEmpty()) {
             strOfLecturers.append("has none");
         } else {
-            for (Lecturer lecturer : lecturers.values()) {
-                if (lecturer != null) {
-                    strOfLecturers.append(lecturer.getLecturerName()).append(",");
+            for (DepartmentMember member : this.DepartmentMembers.values()) {
+                if (member != null) {
+                    strOfLecturers.append(member.getMemberName()).append(",");
                 }
             }
         }
@@ -98,7 +102,7 @@ public class Department implements Serializable {
         return "Department Details:\n" +
                 "  Name         : " + departmentName + "\n" +
                 "  Number of students : " + numberOfStudents + "\n" +
-                "  Lecturers in the department: " + strOfLecturers + "\n";
+                "  Members in the department: " + strOfLecturers + "\n";
     }
 
     @Override
@@ -106,10 +110,10 @@ public class Department implements Serializable {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Department other = (Department) obj;
-        
+
         if (!Objects.equals(this.departmentName, other.departmentName)) return false;
         if (this.numberOfStudents != other.numberOfStudents) return false;
-        
-        return Objects.equals(this.lecturers, other.lecturers);
+
+        return Objects.equals(this.DepartmentMembers, other.DepartmentMembers);
     }
 }

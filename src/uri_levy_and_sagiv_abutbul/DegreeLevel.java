@@ -15,12 +15,6 @@ public enum DegreeLevel implements Serializable{
     public int getRank() {
         return rank;
     }
-    public boolean HeadOfCommitteeRankCheck() {
-        if (getRank()>2) {
-            return true;
-        }
-        return false;
-    }
     public static String IsValidInput(String input) throws CustomException {
         String normalized = input.toUpperCase().trim();
         for (DegreeLevel degreeLevel : DegreeLevel.values()) {

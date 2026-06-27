@@ -1,5 +1,9 @@
 package uri_levy_and_sagiv_abutbul;
 
+import uri_levy_and_sagiv_abutbul.Interfaces.CollegeStaff;
+import uri_levy_and_sagiv_abutbul.Interfaces.CommitteeMember;
+import uri_levy_and_sagiv_abutbul.Interfaces.DepartmentMember;
+
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.HashMap;
@@ -7,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 
 @SuppressWarnings("all")
-public class Lecturer implements Serializable, CollegeStaff {
+public class Lecturer implements Serializable, CollegeStaff, CommitteeMember, DepartmentMember {
     private String lecturerName;
     private int lecturerId;
     private DegreeLevel lecturerDegree;
@@ -81,7 +85,9 @@ public class Lecturer implements Serializable, CollegeStaff {
     public void setLecturerDepartment(Department lecturerDepartment) {
         this.lecturerDepartment = lecturerDepartment;
     }
-
+    public String getMemberName() {
+        return lecturerName;
+    }
     public boolean AddCommittee(Committee committee) {
         if (committee != null) {
             this.lecturerCommittees.put(committee.getCommitteeName(), committee);

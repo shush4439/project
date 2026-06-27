@@ -1,7 +1,7 @@
 package uri_levy_and_sagiv_abutbul;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.ObjectOutputStream;
+import uri_levy_and_sagiv_abutbul.Interfaces.CollegeStaff;
+import uri_levy_and_sagiv_abutbul.Interfaces.DataManager;
+
 import java.util.HashSet;
 import java.util.Scanner;
 import java.util.Set;
@@ -51,10 +51,14 @@ public class CollegeFacade {
                 handlePrintDepartmentAverageSalary(); // 8-Displaying the average salaries of all lecturers belonging to a specific department
                 
             } else if (option.equals("9")) {
-                menuDisplay.printAllLecturers(college.getSortedLecturers("1")); // 9-View the full details of all lecturers
+                System.out.println("Enter Sort Option( by -> 1-name,2-degree level,3-wage) :");
+                String sortOption = sc.next();
+                menuDisplay.printAllLecturers(college.getSortedLecturers(sortOption)); // 9-View the full details of all lecturers
                 
             } else if (option.equals("10")) {
-                menuDisplay.printAllCommittees(college.getCommitteesOfCollege().values()); // 10-View full details of all committees
+                System.out.println("Enter Sort Option( by -> 1-name,2-degree level,3-Members number) :");
+                String sortOption = sc.next();
+                menuDisplay.printAllCommittees(college.getSortedCommittees(sortOption)); // 10-View full details of all committees
                 
             } else if (option.equals("11")) {
                 handleAssignLecturerToDepartment(); // 11-Assigning a lecturer to a department
@@ -234,7 +238,7 @@ public class CollegeFacade {
                 menuDisplay.printPromptRequestName("committee");
                 committeeName = sc.nextLine();
                 
-                college.AddLecturerToCommittee(committeeName, lecturerName);
+                college.AddMemberToCommittee(committeeName, lecturerName);
                 success = true;
                 break;
             }
@@ -301,7 +305,7 @@ public class CollegeFacade {
                 menuDisplay.printPromptRequestName("committee");
                 committeeName = sc.nextLine();
                 
-                college.RemoveLecturerFromCommittee(committeeName, lecturerName);
+                college.RemoveMemberFromCommittee(committeeName, lecturerName);
                 success = true;
                 break;
             }
@@ -367,7 +371,7 @@ public class CollegeFacade {
                 menuDisplay.printPromptRequestName("department");
                 departmentName = sc.nextLine();
                 
-                averageSalary = college.GetAverageWageOfLecturersInSpecificDepartment(departmentName);
+                averageSalary = college.GetAverageWageOfMembersInSpecificDepartment(departmentName);
                 success = true;
                 break;
             }
@@ -476,7 +480,7 @@ public class CollegeFacade {
                 }
                 
                 int essaysResult = college.CompareEssaysOfDepartments(d1, d2);
-                int lecturersResult = college.CompareNumLecturersOfDepartments(d1, d2);
+                int lecturersResult = college.CompareNumMembersOfDepartments(d1, d2);
                 
                 StringBuilder str = new StringBuilder();
                 
@@ -496,13 +500,13 @@ public class CollegeFacade {
                 
                 switch (lecturersResult) {
                     case 1:
-                        str.append("the first department has more lecturers then the second department.");
+                        str.append("the first department has more Members then the second department.");
                         break;
                     case 0:
-                        str.append("equal number of lecturers.");
+                        str.append("equal number of Members.");
                         break;
                     case -1:
-                        str.append("the second department has more lecturers then the first department.");
+                        str.append("the second department has more Members then the first department.");
                         break;
                 }
                 
