@@ -48,3 +48,20 @@ We are currently not aware of, nor have we encountered, any bugs in the software
 * Comparators Consolidation: Moved all individual sorting algorithms and standalone Comparator classes into nested, static classes within centralized comparator wrappers (LecturerComparator, CommitteeComparator, DepartmentComparator). This follows the Open/Closed Principle (OCP), making the sorting logic closed for modifications but open for extension.
 * Encapsulation & Data Security: Modified all entity getters across College, Committee, Lecturer, and Department to return data wrapped in Collections.unmodifiableMap() or Collections.unmodifiableSet(). This protects internal database records from illegal external modifications or direct bypassing of class invariants.
 * Fail-Fast Error Handling: Reordered the input workflow in the Facade layer to perform early structural lookups, rejecting invalid records (such as assigning a non-existent lecturer as a committee head) before prompting the user for secondary data.
+
+------------------------------------------------------------------------
+## PART 3: ASSIGNMENT 3 CHANGES (Adding Design Patterns)
+------------------------------------------------------------------------
+
+### Design Pattern 1: Facade
+* Implemented `CollegeFacade` to decouple the main entry point from the underlying subsystem logic. 
+Main now only handles the initial activation, improving separation of concerns.
+
+### Design Pattern 2: Memento
+* Implemented a full Undo system using the Memento pattern. 
+It captures and stores deep-copy snapshots of the college state in-memory (RAM) 
+before any state-modifying action, allowing the user to seamlessly roll back the last successful 
+change via a dedicated menu option.
+
+### Design Pattern 3:
+* 

@@ -313,4 +313,20 @@ public class College implements Serializable {
             }
         }
     }
+
+    public CollegeMemento createMemento() throws CustomException{
+        return new CollegeMemento(this);
+    }
+
+    public void restoreFromMemento(CollegeMemento memento) throws CustomException {
+        if (memento == null) return;
+        College savedCollege = memento.getSavedState();
+        if (savedCollege != null) {
+            this.collegeName = savedCollege.getCollegeName();
+            this.lecturersOfCollege = savedCollege.getLecturersOfCollege();
+            this.committeesOfCollege = savedCollege.getCommitteesOfCollege();
+            this.departmentsOfCollege = savedCollege.getDepartmentsOfCollege();
+        }
+    }
+
 }

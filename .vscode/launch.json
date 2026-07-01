@@ -9,6 +9,13 @@
             "name": "Main",
             "request": "launch",
             "mainClass": "uri_levy_and_sagiv_abutbul.Main",
+            "projectName": "project_3da3448f"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "uri_levy_and_sagiv_abutbul.Main",
             "projectName": "uri levy and sagiv abutbul_a37ad839"
         },
         {

@@ -20,6 +20,7 @@ public class MenuDisplay {
                 "12-Comparison between Dr./Professors based on the number of their articles\n"+
                 "13-Comparison between Departments\n"+
                 "14-Committee data duplication\n" +
+                "15-Undo last action\n" +
                 "Choose an option from the following menu: ";
         System.out.println(mainMenu);
     }
@@ -108,5 +109,9 @@ public class MenuDisplay {
             System.out.println(c);
             System.out.println("--------------------");
         }
+    }
+
+    public void printUndoSuccess() {
+        System.out.println("Undo action completed successfully!");
     }
 }

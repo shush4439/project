@@ -14,6 +14,30 @@ public class CollegeFacade {
     private String collegeName;
     private DataManager dataManager;
 
+    private final java.util.Stack<CollegeMemento> mementoHistory = new java.util.Stack<>();
+
+    private void saveStateForUndo() {
+        try {
+            mementoHistory.push(college.createMemento());
+        } catch (CustomException e) {
+            menuDisplay.printPromptCustomException(e.getMessage());
+        }
+    }
+
+    private void handleUndo() {
+        if (!mementoHistory.isEmpty()) {
+            CollegeMemento previousState = mementoHistory.pop();
+            try {
+                college.restoreFromMemento(previousState);
+                menuDisplay.printUndoSuccess();
+            } catch (CustomException e) {
+                menuDisplay.printPromptCustomException(e.getMessage());
+            }
+        } else {
+            menuDisplay.printPromptCustomException("No actions to undo.");
+        }
+    }
+
     public void Start() {
         this.dataManager = new CollegeDataManager();
         menuDisplay.printPromptRequestName("college");
@@ -71,6 +95,9 @@ public class CollegeFacade {
                 
             } else if (option.equals("14")) {
                 handleCloneCommittee(); // 14-Committee data duplication
+            
+            } else if (option.equals("15")) {
+                handleUndo(); // 15 - handle Undo action
                 
             } else {
                 menuDisplay.printPromptChooseAgain();
@@ -147,11 +174,14 @@ public class CollegeFacade {
                     lecturer = new Lecturer(lecturerName, lecturerId, degreeLevel, degreeName, wage);
                 }
 
+                saveStateForUndo(); // MEMENTO
                 college.AddLecturer(lecturer);
                 success = true;
                 break;
             }
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
@@ -203,13 +233,16 @@ public class CollegeFacade {
                 DegreeLevel degreeLevel = DegreeLevel.valueOf(degreeLevelName);
                 
                 committee = new Committee(committeeName, headLecturer, degreeLevel);
-                System.out.println();
                 
+                saveStateForUndo(); // MEMENTO
+
                 college.AddCommittee(committee);
                 success = true;
                 break;
             }
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
@@ -238,11 +271,15 @@ public class CollegeFacade {
                 menuDisplay.printPromptRequestName("committee");
                 committeeName = sc.nextLine();
                 
+                saveStateForUndo(); // MEMENTO
+
                 college.AddMemberToCommittee(committeeName, lecturerName);
                 success = true;
                 break;
             }
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
@@ -270,13 +307,16 @@ public class CollegeFacade {
                 
                 menuDisplay.printPromptRequestName("Lecturer");
                 lecturerName = sc.nextLine();
-                System.out.println();
                 
+                saveStateForUndo(); // MEMENTO
+
                 college.ReplaceHeadOfCommittee(committeeName, lecturerName);
                 success = true;
                 break;
             }
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
@@ -305,11 +345,15 @@ public class CollegeFacade {
                 menuDisplay.printPromptRequestName("committee");
                 committeeName = sc.nextLine();
                 
+                saveStateForUndo(); // MEMENTO
+
                 college.RemoveMemberFromCommittee(committeeName, lecturerName);
                 success = true;
                 break;
             }
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
@@ -341,11 +385,16 @@ public class CollegeFacade {
                 sc.nextLine();
                 
                 department = new Department(departmentName, numberOfLecturers);
+
+                saveStateForUndo(); // MEMENTO
+
                 college.AddDepartment(department);
                 success = true;
                 break;
             }
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
@@ -404,11 +453,14 @@ public class CollegeFacade {
                 menuDisplay.printPromptRequestName("department");
                 departmentName = sc.nextLine();
                 
+                saveStateForUndo(); // MEMENTO
                 college.AddLecturerToDepartment(departmentName, lecturerName);
                 success = true;
                 break;
             }
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
@@ -539,12 +591,16 @@ public class CollegeFacade {
                 menuDisplay.printPromptRequestName("new name for the cloned committee");
                 newName = sc.nextLine();
 
+                saveStateForUndo(); // MEMENTO
+
                 college.AddClonedCommittee(originalName, newName);
                 
                 success = true;
                 break;
             } 
             catch (CustomException e) {
+                if (!mementoHistory.isEmpty()) mementoHistory.pop(); // MEMENTO
+
                 menuDisplay.printPromptCustomException(e.getMessage());
                 menuDisplay.printPromptExitMenu();
                 String outCheck = sc.nextLine();
