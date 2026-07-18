@@ -39,7 +39,7 @@ public class CollegeFacade {
     }
 
     public void Start() {
-        this.dataManager = new CollegeDataManager();
+        this.dataManager = CollegeDataManager.getInstance();
         menuDisplay.printPromptRequestName("college");
         collegeName = sc.nextLine(); // handle file later
         college = dataManager.loadCollege(collegeName);

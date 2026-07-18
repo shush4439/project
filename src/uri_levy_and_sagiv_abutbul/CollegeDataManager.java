@@ -7,7 +7,15 @@ import java.io.*;
 public class CollegeDataManager implements DataManager {
 
     private static final String FOLDER_NAME = "College_Files";
-
+    private static CollegeDataManager instance;
+    private CollegeDataManager() {
+    }
+    public static CollegeDataManager getInstance() {
+        if (instance == null) {
+            instance = new CollegeDataManager();
+        }
+        return instance;
+    }
     @Override
     public College loadCollege(String collegeName) {
         File folder = new File(FOLDER_NAME);

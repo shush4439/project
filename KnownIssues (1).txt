@@ -63,5 +63,8 @@ It captures and stores deep-copy snapshots of the college state in-memory (RAM)
 before any state-modifying action, allowing the user to seamlessly roll back the last successful 
 change via a dedicated menu option.
 
-### Design Pattern 3:
+### Design Pattern 3: Singleton
+* Implemented the CollegeDataManager as a Singleton to ensure that only a single instance handles file system operations (loading and saving the college state).
+This provides a centralized, globally accessible point for data persistence,
+preventing concurrent file access issues and unnecessary memory consumption throughout the application's lifecycle.
 * 
